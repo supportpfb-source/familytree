@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Family Vault - Activation Admin</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"></head><body class="bg-light"><div class="container py-4" style="max-width:560px">
+<h1 class="h4">Activation Code Generator</h1><p class="text-danger small">PRIVATE: yeh file sirf aap ke paas rahe. Customer ko ya app ke saath kabhi na dein, online upload na karein.</p>
+<label class="form-label">Customer Device ID</label><input id="d" class="form-control mb-2" placeholder="XXXX-XXXX" style="text-transform:uppercase">
+<label class="form-label">Plan</label><select id="p" class="form-select mb-2"><option value="M|30">Monthly - Rs 100 (30 din)</option><option value="Y|365">Yearly - Rs 500 (365 din)</option></select>
+<label class="form-label">Shuru hone ki tareekh</label><input id="s" type="date" class="form-control mb-2">
+<label class="form-label">Customer ka WhatsApp number (optional, 03xx...)</label><input id="n" class="form-control mb-3">
+<button class="btn btn-primary w-100 mb-3" onclick="gen()">Code banayein</button>
+<textarea id="o" class="form-control mb-2" rows="5" readonly dir="ltr"></textarea>
+<div class="d-flex gap-2"><button class="btn btn-outline-secondary flex-fill" onclick="navigator.clipboard.writeText(o.value)">Copy</button><button class="btn btn-success flex-fill" onclick="wa()">WhatsApp par bhejein</button></div></div>
+<script>
+const PRIV={"key_ops":["sign"],"ext":true,"kty":"EC","x":"xI_5bAkn7x2lJ5WafkzmRnMcwf3LLIsy7xn54toVnV4","y":"dtUpDqF0wKbHUwxDEtKBc5OR_sS-DET0b_djZioeAh4","crv":"P-256","d":"uL6kyAbrDux4LE7xMA8XSa2jfXlUY3eKRsySgJU_QjI"};
+const $=i=>document.getElementById(i),b=u=>btoa(String.fromCharCode(...new Uint8Array(u))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+$('s').valueAsDate=new Date();
+async function gen(){const id=$('d').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(id.length!==8)return alert('Device ID 8 harf/number ki honi chahiye');
+ const[pl,dy]=$('p').value.split('|'),st=new Date($('s').value+'T00:00:00').getTime(),p=new TextEncoder().encode(['FV1',id,pl,st,dy].join('|'));
+ const k=await crypto.subtle.importKey('jwk',PRIV,{name:'ECDSA',namedCurve:'P-256'},false,['sign']),sg=await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},k,p);
+ $('o').value=b(p)+'.'+b(sg)}
+function wa(){let n=$('n').value.replace(/\D/g,'');if(n[0]==='0')n='92'+n.slice(1);open('https://wa.me/'+n+'?text='+encodeURIComponent('Family Vault activation code (apne app mein Upgrade > code paste karein):\n\n'+$('o').value),'_blank')}
+</script></body></html>

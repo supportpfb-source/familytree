@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="ur-Latn" dir="ltr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17344f"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Family Vault">
+<title>Family Documents Vault</title>
+<link rel="stylesheet" id="bscss" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<style>
+:root{--bs-primary:#17344f;--bs-primary-rgb:23,52,79;--bs-link-color:#17344f;--bs-link-hover-color:#0c1e2e;--brass:#b3873a}
+body{background:#f2f4f6;color:#14212e}h1,h2,h3,.serif{font-family:Georgia,'Times New Roman',serif}
+html[dir=rtl] body{font-family:'Noto Nastaliq Urdu','Jameel Noori Nastaleeq','Noto Naskh Arabic','Segoe UI',Tahoma,serif;line-height:1.9}
+html[dir=rtl] h1,html[dir=rtl] h2,html[dir=rtl] h3,html[dir=rtl] .serif,html[dir=rtl] .top .navbar-brand{font-family:inherit}
+.btn-primary{--bs-btn-bg:#17344f;--bs-btn-border-color:#17344f;--bs-btn-hover-bg:#10263a;--bs-btn-hover-border-color:#10263a;--bs-btn-active-bg:#0c1e2e;--bs-btn-active-border-color:#0c1e2e;--bs-btn-disabled-bg:#17344f;--bs-btn-disabled-border-color:#17344f}
+.btn-outline-primary{--bs-btn-color:#17344f;--bs-btn-border-color:#17344f;--bs-btn-hover-bg:#17344f;--bs-btn-hover-border-color:#17344f;--bs-btn-active-bg:#17344f}
+.form-control:focus,.form-select:focus{border-color:var(--brass);box-shadow:0 0 0 .2rem rgba(179,135,58,.25)}
+.hide{display:none!important}
+#lock{position:fixed;inset:0;z-index:1040;overflow:auto;background:#f2f4f6}
+.split{min-height:100%;display:grid;grid-template-columns:1.1fr 1fr}
+.brand{background:#17344f;color:#c9d4de;padding:48px 44px;display:flex;flex-direction:column;justify-content:center}
+.brand h1{font-size:32px;line-height:1.3;margin:18px 0 12px;color:#fff}.lead{max-width:46ch;margin:0;font-size:1rem}
+.pts{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:14px;max-width:46ch}
+.pts li{padding-inline-start:14px;border-inline-start:2px solid var(--brass)}.pts b{display:block;color:#fff;font-weight:600}
+.hero{width:min(340px,100%);height:auto;margin:22px 0 0;--f1:#fff;--f2:#b3873a;--f3:#5f7e99}
+.lq{margin:24px 0 0;max-width:46ch;font:italic 17px/1.6 Georgia,serif;color:#fff}.lq i{color:var(--brass);font-size:26px;display:block;line-height:1}
+html[dir=rtl] .lq{font-family:inherit;font-style:normal}
+.formside{display:flex;align-items:center;justify-content:center;padding:64px 20px 32px;position:relative}.box{width:min(400px,100%)}
+.langs{position:absolute;top:14px;inset-inline-end:14px}
+@media(max-width:820px){.split{grid-template-columns:1fr}.brand{padding:26px 22px}.brand h1{font-size:25px}}
+.top{background:#17344f;border-bottom:3px solid var(--brass)}.top .navbar-brand{font-family:Georgia,serif;color:#fff}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #d5dce2;display:flex;z-index:1030;padding-bottom:env(safe-area-inset-bottom)}
+.bottom button{flex:1;border:0;background:none;padding:8px 2px 6px;font-size:12px;color:#5b6875;display:flex;flex-direction:column;align-items:center}
+.bottom button i{font-size:20px;line-height:1.2}.bottom button.on{color:#17344f;font-weight:600;box-shadow:inset 0 3px 0 var(--brass)}
+main{max-width:900px;padding-bottom:90px}.stat{border:0;border-inline-start:4px solid var(--brass)}.stat .n{font:600 28px/1 Georgia,serif}
+.ico{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none;font-size:18px}
+.qcard{background:#17344f;color:#fff}.qcard .serif{line-height:1.5}
+#mview img{max-width:100%;display:block;margin-bottom:10px}#mview iframe{width:100%;height:70vh;border:0}
+#tour{position:fixed;inset:0;z-index:1070}#tblk{position:fixed;inset:0}
+#tspot{position:fixed;border-radius:12px;box-shadow:0 0 0 100vmax rgba(10,20,30,.68);outline:2px solid var(--brass);pointer-events:none;display:none}
+#tcard{position:fixed;left:50%;transform:translateX(-50%);width:min(420px,94vw)}
+@media(prefers-reduced-motion:no-preference){.box{animation:in .35s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}#tspot{transition:all .25s}}
+</style></head><body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
+<symbol id="fam" viewBox="0 0 320 190">
+ <path fill="var(--f2)" d="M160 52c-16-11-26-19-26-29 0-7 5-12 12-12 6 0 11 3 14 8 3-5 8-8 14-8 7 0 12 5 12 12 0 10-10 18-26 29z"/>
+ <g stroke="var(--f2)" stroke-width="7" stroke-linecap="round"><path d="M101 108L72 122"/><path d="M127 108l36 0"/><path d="M193 108l26 12"/></g>
+ <g fill="var(--f1)"><circle cx="110" cy="70" r="14"/><rect x="95" y="87" width="30" height="68" rx="15"/>
+  <circle cx="178" cy="73" r="13"/><path d="M164 89h28q6 0 8 6l8 60h-60l8-60q2-6 8-6z"/>
+  <circle cx="62" cy="110" r="10"/><rect x="52" y="123" width="20" height="32" rx="10"/>
+  <circle cx="230" cy="112" r="10"/><path d="M221 124h18q4 0 5 4l5 27h-38l5-27q1-4 5-4z"/></g>
+ <g fill="var(--f3)"><path d="M258 118l30-28 30 28v37h-60z"/><rect x="280" y="132" width="16" height="23" rx="2" fill="var(--f2)"/><rect x="20" y="155" width="280" height="5" rx="2.5"/></g>
+</symbol>
+<symbol id="tree" viewBox="0 0 160 128">
+ <rect x="74" y="70" width="12" height="48" rx="5" fill="var(--f3)"/><path d="M80 96l-24-18M80 90l26-22" stroke="var(--f3)" stroke-width="6" stroke-linecap="round"/>
+ <g fill="var(--f1)"><circle cx="80" cy="42" r="30"/><circle cx="52" cy="58" r="24"/><circle cx="108" cy="58" r="24"/></g>
+ <g fill="var(--f2)"><circle cx="64" cy="40" r="6"/><circle cx="94" cy="34" r="6"/><circle cx="80" cy="56" r="6"/><circle cx="46" cy="62" r="5"/><circle cx="114" cy="60" r="5"/></g>
+ <rect x="30" y="116" width="100" height="5" rx="2.5" fill="var(--f3)"/>
+</symbol></defs></svg>
+
+<div id="lock"><div class="split">
+ <section class="brand">
+  <svg viewBox="0 0 64 64" width="60" height="60" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="none" stroke="#b3873a" stroke-width="3"/><path d="M32 10l17 6v14c0 12-8 20-17 24-9-4-17-12-17-24V16z" fill="#fff"/><rect x="24" y="22" width="16" height="3" rx="1.5" fill="#17344f"/><rect x="24" y="29" width="16" height="3" rx="1.5" fill="#17344f"/><rect x="24" y="36" width="10" height="3" rx="1.5" fill="#17344f"/></svg>
+  <h1 data-i="brand_h"></h1><p class="lead" data-i="brand_p"></p>
+  <svg class="hero" viewBox="0 0 320 190" aria-hidden="true"><use href="#fam"/></svg>
+  <ul class="pts">
+   <li><b data-i="pt1b"></b><span data-i="pt1d"></span></li><li><b data-i="pt2b"></b><span data-i="pt2d"></span></li>
+   <li><b data-i="pt3b"></b><span data-i="pt3d"></span></li><li><b data-i="pt4b"></b><span data-i="pt4d"></span></li>
+  </ul>
+  <p class="lq"><i class="bi bi-quote"></i><span id="lq"></span></p>
+ </section>
+ <section class="formside">
+  <div class="btn-group btn-group-sm langs"><button type="button" class="btn btn-outline-secondary" data-lang="0">Roman</button><button type="button" class="btn btn-outline-secondary" data-lang="1">English</button><button type="button" class="btn btn-outline-secondary" data-lang="2">اردو</button></div>
+  <form class="box" id="lf">
+   <h2 id="lt"></h2><p class="text-secondary" id="ld"></p>
+   <label class="form-label small text-secondary" for="un" data-i="l_name"></label><input class="form-control mb-3" id="un" autocomplete="username" maxlength="40">
+   <label class="form-label small text-secondary" for="pw" data-i="l_pw"></label><input class="form-control mb-3" id="pw" type="password">
+   <div id="pw2f" class="hide"><label class="form-label small text-secondary" for="pw2" data-i="l_pw2"></label><input class="form-control mb-3" id="pw2" type="password" autocomplete="new-password"></div>
+   <div class="form-check mb-3"><input class="form-check-input" type="checkbox" id="sp"><label class="form-check-label small" for="sp" data-i="l_show"></label></div>
+   <button id="lok" type="submit" class="btn btn-primary w-100 btn-lg"></button>
+   <div class="text-center mt-3"><button id="lfg" type="button" class="btn btn-link btn-sm hide" data-i="forgot"></button></div>
+   <p class="small text-secondary text-center mt-3 mb-0" data-i="foot"></p>
+  </form>
+  <form class="box hide" id="rf">
+   <h2 data-i="rs_h"></h2><p class="text-secondary" data-i="rs_p"></p>
+   <label class="form-label small text-secondary" for="rc" data-i="rs_code"></label><input class="form-control mb-3 text-uppercase" id="rc" placeholder="XXXX-XXXX-XXXX-XXXX" autocomplete="off" dir="ltr">
+   <label class="form-label small text-secondary" for="np" data-i="rs_new"></label><input class="form-control mb-3" id="np" type="password" autocomplete="new-password">
+   <label class="form-label small text-secondary" for="np2" data-i="rs_new2"></label><input class="form-control mb-3" id="np2" type="password" autocomplete="new-password">
+   <button type="submit" class="btn btn-primary w-100 btn-lg" data-i="rs_btn"></button>
+   <div class="text-center mt-3"><button id="rb" type="button" class="btn btn-link btn-sm" data-i="back"></button><br><button id="rw" type="button" class="btn btn-link btn-sm text-danger" data-i="nocode"></button></div>
+  </form>
+ </section>
+</div></div>
+
+<div id="app" class="hide">
+ <nav class="navbar top"><div class="container" style="max-width:900px">
+  <span class="navbar-brand mb-0 h1"><i class="bi bi-shield-lock-fill me-2" style="color:var(--brass)"></i><span data-i="brand"></span></span>
+  <div class="dropdown"><button class="btn btn-sm btn-light dropdown-toggle" data-bs-toggle="dropdown"><i class="bi bi-person-circle me-1"></i><span id="who"></span></button>
+   <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item" data-lang="0">Roman Urdu</button></li><li><button class="dropdown-item" data-lang="1">English</button></li><li><button class="dropdown-item" data-lang="2">اردو</button></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><button class="dropdown-item" id="rt" data-i="replay"><i class="bi bi-signpost-split me-2"></i></button></li>
+    <li><button class="dropdown-item" id="lk" data-i="logout"><i class="bi bi-box-arrow-right me-2"></i></button></li>
+   </ul></div>
+ </div></nav>
+ <main class="container pt-3">
+  <section id="v-dash">
+   <h2 class="h4 mb-0" id="hi"></h2><p class="text-secondary" id="dt"></p>
+   <div id="today"></div><div id="nt"></div><div id="lic"></div><div id="demob"></div>
+   <div class="card border-0 shadow-sm mb-3 qcard"><div class="card-body d-flex align-items-center gap-3"><div class="flex-grow-1"><div class="small mb-1" style="color:#d4a850"><i class="bi bi-quote"></i> <span data-i="qod"></span></div><p class="serif fs-5 mb-2" id="dq"></p><button class="btn btn-sm btn-outline-light" id="nq" data-i="nq"><i class="bi bi-arrow-repeat me-1"></i></button></div>
+    <svg class="d-none d-sm-block" width="190" height="113" style="--f1:#fff;--f2:#b3873a;--f3:#5f7e99" aria-hidden="true"><use href="#fam"/></svg></div></div>
+   <div class="row g-2 mb-3" id="stats"></div>
+   <div class="d-flex gap-2 flex-wrap mb-3" id="qa">
+    <button class="btn btn-primary" onclick="openDoc()" data-i="q_doc"><i class="bi bi-camera me-1"></i></button>
+    <button class="btn btn-outline-primary" onclick="openMem()" data-i="q_mem"><i class="bi bi-person-plus me-1"></i></button>
+    <button class="btn btn-outline-primary" onclick="openEvt()" data-i="q_evt"><i class="bi bi-calendar-plus me-1"></i></button>
+    <button class="btn btn-success" onclick="run(waText)" data-i="q_wa"><i class="bi bi-whatsapp me-1"></i></button>
+   </div>
+   <h3 class="h5" data-i="up_h"></h3><div class="list-group shadow-sm" id="agenda"></div>
+  </section>
+  <section id="v-docs" class="hide">
+   <div class="d-flex justify-content-between align-items-center mb-2"><h2 class="h4 mb-0" data-i="n_docs"></h2><button class="btn btn-primary btn-sm" onclick="openDoc()" data-i="new"><i class="bi bi-plus-lg me-1"></i></button></div>
+   <div class="row g-2 mb-3"><div class="col-12 col-sm-7"><div class="input-group"><span class="input-group-text"><i class="bi bi-search"></i></span><input id="q" class="form-control" data-p="srch"></div></div><div class="col-12 col-sm-5"><select id="fc" class="form-select"></select></div></div>
+   <div id="list"></div>
+  </section>
+  <section id="v-mem" class="hide">
+   <div class="d-flex justify-content-between align-items-center mb-3"><h2 class="h4 mb-0" data-i="mem_h"></h2><button class="btn btn-primary btn-sm" onclick="openMem()" data-i="new"><i class="bi bi-plus-lg me-1"></i></button></div><div id="mlist"></div>
+  </section>
+  <section id="v-evt" class="hide">
+   <div class="d-flex justify-content-between align-items-center mb-3"><h2 class="h4 mb-0" data-i="n_evt"></h2><button class="btn btn-primary btn-sm" onclick="openEvt()" data-i="new"><i class="bi bi-plus-lg me-1"></i></button></div><div id="elist"></div>
+  </section>
+  <section id="v-bak" class="hide">
+   <h2 class="h4 mb-3" data-i="bk_h"></h2>
+   <div class="card mb-3"><div class="card-body"><h3 class="h6"><i class="bi bi-exclamation-triangle text-warning me-1"></i><span data-i="bk_w"></span></h3>
+    <p class="small text-secondary" data-i="bk_p"></p>
+    <label class="form-label small" data-i="bk_pw"></label><input id="bp" type="password" class="form-control mb-2" autocomplete="new-password">
+    <button id="bex" class="btn btn-primary" data-i="bk_go"><i class="bi bi-download me-1"></i></button></div></div>
+   <div class="card mb-3"><div class="card-body"><h3 class="h6" data-i="rs_h2"></h3>
+    <input id="bf" type="file" class="form-control mb-2"><input id="bp2" type="password" class="form-control mb-2" data-p="bk_pw2" autocomplete="off">
+    <button id="bim" class="btn btn-outline-primary" data-i="bk_rs"><i class="bi bi-upload me-1"></i></button></div></div>
+   <div class="card mb-3"><div class="card-body"><h3 class="h6"><i class="bi bi-whatsapp text-success me-1"></i><span data-i="wa_h"></span></h3><p class="small text-secondary" data-i="wa_p"></p><div class="d-flex gap-2 flex-wrap"><button class="btn btn-success" onclick="run(waText)" data-i="wa_t"><i class="bi bi-chat-text me-1"></i></button><button class="btn btn-outline-success" onclick="run(waFiles)" data-i="wa_f"><i class="bi bi-paperclip me-1"></i></button></div></div></div>
+   <div class="card"><div class="card-body"><h3 class="h6" data-i="rc_h"></h3><p class="small text-secondary" data-i="rc_p"></p>
+    <button class="btn btn-outline-primary" onclick="showRecovery()" data-i="rc_new"><i class="bi bi-key me-1"></i></button></div></div>
+  </section>
+ </main>
+ <div class="bottom" id="bn">
+  <button data-v="dash" class="on"><i class="bi bi-speedometer2"></i><span data-i="n_dash"></span></button>
+  <button data-v="docs"><i class="bi bi-folder2-open"></i><span data-i="n_docs"></span></button>
+  <button data-v="mem"><i class="bi bi-people"></i><span data-i="n_mem"></span></button>
+  <button data-v="evt"><i class="bi bi-calendar-event"></i><span data-i="n_evt"></span></button>
+  <button data-v="bak"><i class="bi bi-hdd"></i><span data-i="n_bak"></span></button>
+ </div>
+</div>
+
+<div class="modal fade" id="mdoc" tabindex="-1"><div class="modal-dialog modal-dialog-scrollable"><form class="modal-content" id="fdoc">
+ <div class="modal-header"><h5 class="modal-title" data-i="nd_h"></h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+ <div class="modal-body">
+  <label class="form-label small" data-i="d_mem"></label><select id="dm" class="form-select mb-2"></select>
+  <label class="form-label small" data-i="d_cat"></label><select id="dc" class="form-select mb-2"></select>
+  <label class="form-label small" data-i="d_name"></label><input id="dtt" class="form-control mb-2" data-p="d_ph">
+  <label class="form-label small" data-i="d_num"></label><input id="dn" class="form-control mb-2">
+  <label class="form-label small" data-i="d_exp"></label><input id="de" type="date" class="form-control mb-3">
+  <input id="dcam" class="hide" type="file" accept="image/*" capture="environment"><input id="df" class="hide" type="file" accept="image/*,application/pdf" multiple>
+  <div class="d-flex gap-2"><button type="button" class="btn btn-outline-primary flex-fill" id="bcam" data-i="cam"><i class="bi bi-camera me-1"></i></button><button type="button" class="btn btn-outline-primary flex-fill" id="bgal" data-i="gal"><i class="bi bi-images me-1"></i></button></div>
+  <p class="small text-secondary mt-2 mb-0" id="pc"></p>
+ </div>
+ <div class="modal-footer"><button class="btn btn-primary w-100" type="submit" data-i="save_m"></button></div>
+</form></div></div>
+
+<div class="modal fade" id="mmem" tabindex="-1"><div class="modal-dialog modal-dialog-scrollable"><form class="modal-content" id="fmem">
+ <div class="modal-header"><h5 class="modal-title" data-i="member"></h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+ <div class="modal-body"><input type="hidden" id="mi">
+  <label class="form-label small" data-i="m_name"></label><input id="mn" class="form-control mb-2" required>
+  <label class="form-label small" data-i="m_rel"></label><input id="mr" class="form-control mb-2">
+  <label class="form-label small" data-i="m_dob"></label><input id="mb" type="date" class="form-control mb-2">
+  <label class="form-label small" data-i="m_ann"></label><input id="ma" type="date" class="form-control mb-2">
+  <label class="form-label small" data-i="m_ph"></label><input id="mp" type="tel" class="form-control" placeholder="03xx xxxxxxx" dir="ltr">
+ </div><div class="modal-footer"><button class="btn btn-primary w-100" type="submit" data-i="save"></button></div>
+</form></div></div>
+
+<div class="modal fade" id="mevt" tabindex="-1"><div class="modal-dialog"><form class="modal-content" id="fevt">
+ <div class="modal-header"><h5 class="modal-title" data-i="q_evt"></h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+ <div class="modal-body">
+  <label class="form-label small" data-i="e_title"></label><input id="et" class="form-control mb-2" data-p="e_ph" required>
+  <label class="form-label small" data-i="e_date"></label><input id="ed" type="date" class="form-control mb-2" required>
+  <div class="form-check mb-2"><input class="form-check-input" type="checkbox" id="ey"><label class="form-check-label" for="ey" data-i="e_yearly"></label></div>
+  <label class="form-label small" data-i="e_note"></label><input id="en" class="form-control">
+ </div><div class="modal-footer"><button class="btn btn-primary w-100" type="submit" data-i="save"></button></div>
+</form></div></div>
+
+<div class="modal fade" id="mview" tabindex="-1"><div class="modal-dialog modal-xl modal-dialog-scrollable"><div class="modal-content">
+ <div class="modal-header"><h5 class="modal-title" id="vt"></h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+ <div class="modal-body" id="vb"></div></div></div></div>
+
+<div class="modal fade" id="mrec" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+ <div class="modal-header"><h5 class="modal-title"><i class="bi bi-key me-2"></i><span data-i="rm_h"></span></h5></div>
+ <div class="modal-body"><p data-i="rm_p"></p>
+  <div class="text-center fs-3 fw-bold py-3 border rounded bg-light" id="rcode" dir="ltr" style="letter-spacing:2px;font-family:monospace"></div>
+  <div class="d-flex gap-2 mt-3"><button class="btn btn-outline-primary btn-sm flex-fill" id="rcopy" data-i="copy"></button><button class="btn btn-outline-primary btn-sm flex-fill" id="rdl" data-i="savef"></button></div>
+  <div class="form-check mt-3"><input class="form-check-input" type="checkbox" id="rok"><label class="form-check-label" for="rok" data-i="rm_ok"></label></div>
+ </div><div class="modal-footer"><button class="btn btn-primary w-100" id="rsave" disabled data-i="cont"></button></div>
+</div></div></div>
+
+<div class="modal fade" id="mdemo" data-bs-backdrop="static" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+ <div class="modal-header"><h5 class="modal-title" data-i="dm_h"></h5></div><div class="modal-body" data-i="dm_p"></div>
+ <div class="modal-footer"><button class="btn btn-outline-secondary" id="dmno" data-i="dm_no"></button><button class="btn btn-danger" id="dmyes" data-i="dm_yes"></button></div>
+</div></div></div>
+
+<div class="modal fade" id="mpay" tabindex="-1"><div class="modal-dialog modal-dialog-centered modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title"><i class="bi bi-patch-check me-2"></i>Family Vault Premium</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body" id="pb"></div></div></div></div>
+
+<div class="modal fade" id="mguide" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+ <div class="modal-header"><h5 class="modal-title" id="gt"></h5></div><div class="modal-body" id="gd"></div>
+ <div class="modal-footer"><button class="btn btn-outline-secondary" data-bs-dismiss="modal" data-i="later"></button><button class="btn btn-primary" id="gb"></button></div>
+</div></div></div>
+
+<div id="tour" class="hide"><div id="tblk"></div><div id="tspot"></div>
+ <div id="tcard" class="card shadow-lg"><div class="card-body"><div class="small text-secondary" id="tp"></div><h5 id="tt"></h5><p id="td"></p>
+  <div class="d-flex justify-content-between align-items-center gap-2"><button class="btn btn-link btn-sm text-secondary" id="tsk" data-i="skip"></button>
+   <div class="d-flex gap-2"><button class="btn btn-outline-primary btn-sm" id="tbk" data-i="prev"></button><button class="btn btn-primary btn-sm" id="tnx"></button></div></div></div></div></div>
+
+<div class="toast-container position-fixed top-0 start-50 translate-middle-x p-3" id="tc" style="z-index:2000"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* ---- Translations: [Roman Urdu, English, Urdu] ---- */
+const K={
+app:["Family Documents Vault","Family Documents Vault","فیملی ڈاکومنٹس والٹ"],brand:["Family Vault","Family Vault","فیملی والٹ"],
+brand_h:["Khandaan ke zaroori kaghazat, ek mehfooz jagah","Your family's important papers, safe in one place","خاندان کے ضروری کاغذات، ایک محفوظ جگہ"],
+brand_p:["Family Documents Vault aap ke CNIC, Driving License, Passport, Education, Medical Reports aur Vehicle Registration jaise documents ko scan karke digital shakal mein sambhalta hai, aur zaroorat par naam ya number se foran dhoond kar saamne le aata hai.","Family Documents Vault keeps your CNIC, driving licences, passports, education records, medical reports and vehicle papers as scanned digital copies, and finds any of them instantly by name or number when you need it.","فیملی ڈاکومنٹس والٹ آپ کے شناختی کارڈ، ڈرائیونگ لائسنس، پاسپورٹ، تعلیمی اسناد، میڈیکل رپورٹس اور گاڑی کے کاغذات کو اسکین کر کے ڈیجیٹل شکل میں سنبھالتا ہے، اور ضرورت پڑنے پر نام یا نمبر سے فوراً ڈھونڈ کر سامنے لے آتا ہے۔"],
+pt1b:["Har member ke documents ek jagah","Every member's papers in one place","ہر فرد کے کاغذات ایک جگہ"],pt1d:["Rishte ke hisaab se, category ke saath.","Organised by person and category.","فرد اور زمرے کے حساب سے ترتیب۔"],
+pt2b:["Salgirah aur events ke alerts","Birthday, anniversary and event alerts","سالگرہ اور ایونٹس کے الرٹس"],pt2d:["Salgirah, shaadi ki saalgirah aur documents ki expiry dashboard par nazar aati hai.","Upcoming dates and document expiries show up on your dashboard.","سالگرہ، شادی کی سالگرہ اور دستاویزات کی میعاد ڈیش بورڈ پر نظر آتی ہے۔"],
+pt3b:["Camera se scan","Scan with your camera","کیمرے سے اسکین"],pt3d:["CNIC ke dono side ya kai pages ek document mein.","Both sides of a CNIC or many pages in one document.","شناختی کارڈ کے دونوں رخ یا کئی صفحات ایک دستاویز میں۔"],
+pt4b:["Data sirf aap ke mobile mein","Your data stays on your phone","ڈیٹا صرف آپ کے موبائل میں"],pt4d:["Cloud par kuch nahi jata. Password se encrypted backup aap ke apne qabu mein.","Nothing goes to the cloud. Password-encrypted backups stay in your control.","کلاؤڈ پر کچھ نہیں جاتا۔ پاس ورڈ سے محفوظ بیک اپ آپ کے اپنے اختیار میں۔"],
+lt_login:["Login","Log in","لاگ اِن"],lt_setup:["Account banayein","Create your account","اکاؤنٹ بنائیں"],
+ld_login:["Apna naam aur password likhein.","Enter your name and password.","اپنا نام اور پاس ورڈ لکھیں۔"],ld_setup:["Pehli dafa apna naam aur password chunein. Yeh sirf is mobile par save hoga.","Choose your name and password. They are stored only on this device.","پہلی بار اپنا نام اور پاس ورڈ منتخب کریں۔ یہ صرف اس موبائل پر محفوظ ہوگا۔"],
+l_name:["Aap ka naam","Your name","آپ کا نام"],l_pw:["Password","Password","پاس ورڈ"],l_pw2:["Password dobara likhein","Repeat password","پاس ورڈ دوبارہ لکھیں"],l_show:["Password dikhayein","Show password","پاس ورڈ دکھائیں"],
+forgot:["Password bhool gaye?","Forgot password?","پاس ورڈ بھول گئے؟"],foot:["Offline chalta hai. Koi cloud nahi, koi tracking nahi.","Works offline. No cloud, no tracking.","آف لائن چلتا ہے۔ کوئی کلاؤڈ نہیں، کوئی ٹریکنگ نہیں۔"],
+rs_h:["Password dobara banayein","Reset your password","پاس ورڈ دوبارہ بنائیں"],rs_p:["Account banate waqt jo Recovery Code mila tha wo likhein. Aap ka data mehfooz rahe ga.","Enter the Recovery Code you received when you created your account. Your data stays safe.","اکاؤنٹ بناتے وقت ملنے والا ریکوری کوڈ لکھیں۔ آپ کا ڈیٹا محفوظ رہے گا۔"],
+rs_code:["Recovery Code","Recovery Code","ریکوری کوڈ"],rs_new:["Naya password","New password","نیا پاس ورڈ"],rs_new2:["Naya password dobara","Repeat new password","نیا پاس ورڈ دوبارہ"],rs_btn:["Password badlein","Change password","پاس ورڈ بدلیں"],
+back:["Wapas Login","Back to login","واپس لاگ اِن"],nocode:["Recovery Code bhi nahi hai","I don't have my Recovery Code either","ریکوری کوڈ بھی نہیں ہے"],
+n_dash:["Dashboard","Dashboard","ڈیش بورڈ"],n_docs:["Documents","Documents","دستاویزات"],n_mem:["Members","Members","افراد"],n_evt:["Events","Events","ایونٹس"],n_bak:["Backup","Backup","بیک اپ"],
+logout:["Logout","Log out","لاگ آؤٹ"],replay:["Tutorial dobara dekhein","Replay tutorial","ٹیوٹوریل دوبارہ دیکھیں"],
+hello:["Assalam o Alaikum, {0}","Assalam o Alaikum, {0}","السلام علیکم، {0}"],ta:["Aaj ke alerts","Today's alerts","آج کے الرٹس"],
+notif:["App kholte hi alert ka notification chahiye?","Get a notification for alerts when you open the app?","ایپ کھولتے ہی الرٹ کی نوٹیفکیشن چاہیے؟"],on:["On karein","Turn on","آن کریں"],
+q_doc:["Naya Document","New document","نئی دستاویز"],q_mem:["Naya Member","New member","نیا فرد"],q_evt:["Naya Event","New event","نیا ایونٹ"],
+up_h:["Aane wale din aur alerts","Upcoming dates and alerts","آنے والے دن اور الرٹس"],s_mem:["Members","Members","افراد"],s_doc:["Documents","Documents","دستاویزات"],s_exp:["Expiry qareeb","Expiring soon","میعاد قریب"],s_up:["Aane wale 30 din","Next 30 days","اگلے 30 دن"],
+qod:["Aaj ka khayal","Thought of the day","آج کا خیال"],nq:["Agla khayal","Next thought","اگلا خیال"],
+no_al:["Abhi koi alert nahi. Members mein salgirah ki tareekh ya Events shamil karein.","No alerts yet. Add birthdays under Members or create an Event.","ابھی کوئی الرٹ نہیں۔ افراد میں سالگرہ کی تاریخ یا ایونٹ شامل کریں۔"],
+demo_b:["Aap sample (demo) data dekh rahe hain.","You are viewing sample (demo) data.","آپ نمونہ (ڈیمو) ڈیٹا دیکھ رہے ہیں۔"],demo_del:["Demo data hatayein","Delete demo data","ڈیمو ڈیٹا ہٹائیں"],
+bd_exp:["Expire ho chuka","Expired","میعاد ختم"],bd_0:["Aaj","Today","آج"],bd_1:["Kal","Tomorrow","کل"],bd_n:["{0} din","{0} days","{0} دن"],
+a_bday:["{0} ki salgirah","{0}'s birthday","{0} کی سالگرہ"],a_age:["{0} saal","Turns {0}","{0} سال"],a_ann:["{0} ki shaadi ki saalgirah","{0}'s wedding anniversary","{0} کی شادی کی سالگرہ"],a_annn:["{0}wi saalgirah","{0}th anniversary","{0}ویں سالگرہ"],a_exp:["{0} ki expiry","{0} expiry","{0} کی میعاد"],
+w_bday:["Salgirah mubarak {0}!","Happy birthday {0}!","سالگرہ مبارک {0}!"],w_ann:["Shaadi ki saalgirah mubarak {0}!","Happy anniversary {0}!","شادی کی سالگرہ مبارک {0}!"],
+new:["Naya","New","نیا"],srch:["Naam, CNIC number ya document dhoondhein","Search by name, CNIC number or document","نام، شناختی کارڈ نمبر یا دستاویز تلاش کریں"],allc:["Sab categories","All categories","تمام زمرے"],
+no_docs:["Koi document nahi mila. Naya document shamil karein.","No documents found. Add a new document.","کوئی دستاویز نہیں ملی۔ نئی دستاویز شامل کریں۔"],view:["Dekhein","View","دیکھیں"],pg:["{0} page","{0} page(s)","{0} صفحات"],
+ex_left:["{0} din baqi","{0} days left","{0} دن باقی"],ex_on:["Expiry: {0}","Expiry: {0}","میعاد: {0}"],share:["Share","Share","شیئر"],no_share:["Is browser mein share nahi hota.","Sharing is not supported in this browser.","اس براؤزر میں شیئر نہیں ہوتا۔"],
+cat0:["CNIC / B-Form","CNIC / B-Form","شناختی کارڈ / ب فارم"],cat1:["Driving License","Driving licence","ڈرائیونگ لائسنس"],cat2:["Passport / Visa","Passport / Visa","پاسپورٹ / ویزا"],cat3:["Education","Education","تعلیمی اسناد"],cat4:["Medical Report","Medical report","میڈیکل رپورٹ"],cat5:["Vehicle Registration","Vehicle registration","گاڑی کی رجسٹریشن"],cat6:["Property / Legal","Property / Legal","جائیداد / قانونی"],cat7:["Nikah Nama / Family Registration","Nikah Nama / Family registration","نکاح نامہ / فیملی رجسٹریشن"],cat8:["Other","Other","دیگر"],
+mem_h:["Family Members","Family members","خاندان کے افراد"],member:["Member","Member","فرد"],m_name:["Naam","Name","نام"],m_rel:["Rishta (Father, Wife, Son…)","Relation (Father, Wife, Son…)","رشتہ (والد، اہلیہ، بیٹا…)"],
+m_dob:["Tareekh-e-paidaish (salgirah alert ke liye)","Date of birth (for birthday alerts)","تاریخِ پیدائش (سالگرہ الرٹ کے لیے)"],m_ann:["Shaadi ki tareekh (agar ho)","Wedding date (optional, for anniversary alerts)","شادی کی تاریخ (اختیاری)"],
+m_ph:["Mobile number (mubarak WhatsApp ke liye, agar chahein)","Mobile number (optional, for WhatsApp greetings)","موبائل نمبر (اختیاری، واٹس ایپ مبارکباد کے لیے)"],save:["Save karein","Save","محفوظ کریں"],
+m_docs:["{0} documents","{0} documents","{0} دستاویزات"],m_b:["Salgirah {0}","Birthday {0}","سالگرہ {0}"],m_a:["Shaadi {0}","Wedding {0}","شادی {0}"],
+no_mem:["Abhi koi member nahi. Pehle family ke afraad shamil karein.","No members yet. Add your family members first.","ابھی کوئی فرد نہیں۔ پہلے خاندان کے افراد شامل کریں۔"],
+mem_has:["Pehle is member ke documents hatayein.","Delete this member's documents first.","پہلے اس فرد کی دستاویزات ہٹائیں۔"],conf_mem:["Member hata dein?","Remove this member?","اس فرد کو ہٹا دیں؟"],
+e_title:["Event ka naam","Event name","ایونٹ کا نام"],e_ph:["jaise: Gari ki token tax, admission","e.g. Car token tax, school admission","مثلاً: گاڑی کا ٹوکن ٹیکس، داخلہ"],e_date:["Tareekh","Date","تاریخ"],e_yearly:["Har saal dohrayein","Repeat every year","ہر سال دہرائیں"],e_note:["Note (agar ho)","Note (optional)","نوٹ (اختیاری)"],
+no_evt:["Koi event nahi. Gari ki tax, admission ya koi bhi yaad dehani shamil karein.","No events yet. Add car tax, admissions or any reminder.","کوئی ایونٹ نہیں۔ گاڑی کا ٹیکس، داخلہ یا کوئی بھی یاد دہانی شامل کریں۔"],yr:["har saal","every year","ہر سال"],evt_ok:["Event shamil ho gaya","Event added","ایونٹ شامل ہو گیا"],
+nd_h:["Naya Document","New document","نئی دستاویز"],d_mem:["Member","Member","فرد"],d_cat:["Category","Category","زمرہ"],d_name:["Document ka naam","Document name","دستاویز کا نام"],d_ph:["jaise: CNIC","e.g. CNIC","مثلاً: شناختی کارڈ"],
+d_num:["Number (CNIC, License no. wagaira)","Number (CNIC, licence no., etc.)","نمبر (شناختی کارڈ، لائسنس وغیرہ)"],d_exp:["Expiry date (agar ho)","Expiry date (if any)","میعاد کی تاریخ (اگر ہو)"],cam:["Camera","Camera","کیمرہ"],gal:["Gallery / PDF","Gallery / PDF","گیلری / PDF"],
+pc0:["Abhi koi page nahi chuna. CNIC ke dono side ek document mein jor sakte hain.","No pages chosen yet. You can add both sides of a CNIC to one document.","ابھی کوئی صفحہ نہیں چنا۔ شناختی کارڈ کے دونوں رخ ایک دستاویز میں جوڑ سکتے ہیں۔"],
+pcn:["{0} page chune gaye. Aur jorne ke liye dobara button dabayein.","{0} page(s) chosen. Tap a button again to add more.","{0} صفحات چنے گئے۔ مزید جوڑنے کے لیے دوبارہ بٹن دبائیں۔"],save_m:["Mobile mein save karein","Save on this phone","موبائل میں محفوظ کریں"],no_first:["Pehle member shamil karein","Add a member first","پہلے فرد شامل کریں"],
+bk_h:["Backup aur Hifazat","Backup and security","بیک اپ اور حفاظت"],bk_w:["Data sirf is mobile ke browser mein hai","Your data lives only in this phone's browser","ڈیٹا صرف اس موبائل کے براؤزر میں ہے"],
+bk_p:["Phone kho jaye, reset ho ya browser ka data saaf ho jaye to data chala jata hai. Backup kisi mehfooz jagah (doosra phone, laptop, USB) rakhein.","If the phone is lost, reset, or its browser data is cleared, the data is gone. Keep a backup somewhere safe (another phone, laptop, USB).","فون کھو جائے، ری سیٹ ہو یا براؤزر کا ڈیٹا صاف ہو جائے تو ڈیٹا ختم ہو جاتا ہے۔ بیک اپ کسی محفوظ جگہ (دوسرا فون، لیپ ٹاپ، USB) رکھیں۔"],
+bk_pw:["Backup ka password (bhoolne par backup khul nahi sakta)","Backup password (if forgotten, the backup cannot be opened)","بیک اپ کا پاس ورڈ (بھولنے پر بیک اپ نہیں کھل سکتا)"],bk_go:["Backup file banayein","Create backup file","بیک اپ فائل بنائیں"],
+rs_h2:["Backup se wapas laayein","Restore from backup","بیک اپ سے واپس لائیں"],bk_pw2:["Backup ka password","Backup password","بیک اپ کا پاس ورڈ"],bk_rs:["Wapas laayein","Restore","واپس لائیں"],
+rc_h:["Recovery Code","Recovery Code","ریکوری کوڈ"],rc_p:["Password bhool jaane par is code se naya password bana sakte hain. Naya code banane par purana band ho jata hai.","If you forget your password, this code lets you set a new one. Creating a new code makes the old one stop working.","پاس ورڈ بھول جانے پر اس کوڈ سے نیا پاس ورڈ بنایا جا سکتا ہے۔ نیا کوڈ بنانے پر پرانا بند ہو جاتا ہے۔"],rc_new:["Naya Recovery Code banayein","Create a new Recovery Code","نیا ریکوری کوڈ بنائیں"],
+rm_h:["Aap ka Recovery Code","Your Recovery Code","آپ کا ریکوری کوڈ"],rm_p:["Password bhool jaane par sirf yehi code aap ka data bachaye ga. Isay kaghaz par likh kar mehfooz rakhein. Yeh dobara nahi dikhaya jaye ga.","If you forget your password, only this code can save your data. Write it on paper and keep it safe. It will not be shown again.","پاس ورڈ بھول جانے پر صرف یہی کوڈ آپ کا ڈیٹا بچائے گا۔ اسے کاغذ پر لکھ کر محفوظ رکھیں۔ یہ دوبارہ نہیں دکھایا جائے گا۔"],
+copy:["Copy","Copy","کاپی"],savef:["File mein save","Save as file","فائل میں محفوظ"],rm_ok:["Maine code mehfooz jagah likh liya hai","I have written the code down safely","میں نے کوڈ محفوظ جگہ لکھ لیا ہے"],cont:["Aagay barhein","Continue","آگے بڑھیں"],
+tn:["Apna naam likhein","Enter your name","اپنا نام لکھیں"],pw6:["Password kam az kam 6 harf ka rakhein","Password must be at least 6 characters","پاس ورڈ کم از کم 6 حرف کا رکھیں"],pwm:["Dono password barabar nahi","Passwords do not match","دونوں پاس ورڈ برابر نہیں"],bad:["Naam ya password ghalat hai","Wrong name or password","نام یا پاس ورڈ غلط ہے"],badc:["Recovery Code ghalat hai","Wrong Recovery Code","ریکوری کوڈ غلط ہے"],
+pwc:["Password badal gaya. Ab login karein.","Password changed. Please log in.","پاس ورڈ بدل گیا۔ اب لاگ اِن کریں۔"],
+wipe:["Recovery Code ke baghair sirf yehi raasta hai ke is mobile ka SAARA data mita kar naya account banayein. Agar backup nahi hai to data wapas nahi aaye ga. Mita dein?","Without the Recovery Code the only option is to erase ALL data on this phone and start a new account. Without a backup it cannot be recovered. Erase everything?","ریکوری کوڈ کے بغیر صرف یہی راستہ ہے کہ اس موبائل کا سارا ڈیٹا مٹا کر نیا اکاؤنٹ بنائیں۔ بیک اپ نہ ہو تو ڈیٹا واپس نہیں آئے گا۔ مٹا دیں؟"],
+copied:["Copy ho gaya","Copied","کاپی ہو گیا"],copyf:["Code ko dekh kar likh lein","Please copy the code by hand","کوڈ دیکھ کر لکھ لیں"],recok:["Recovery Code mehfooz ho gaya","Recovery Code saved","ریکوری کوڈ محفوظ ہو گیا"],
+saved:["Save ho gaya","Saved","محفوظ ہو گیا"],deleted:["Hata diya","Deleted","ہٹا دیا"],conf_del:["'{0}' hamesha ke liye hata dein?","Permanently delete '{0}'?","'{0}' ہمیشہ کے لیے ہٹا دیں؟"],
+nreq:["Naam aur kam az kam ek page zaroori hai","A name and at least one page are required","نام اور کم از کم ایک صفحہ ضروری ہے"],saving:["Save ho raha hai…","Saving…","محفوظ ہو رہا ہے…"],bk_mk:["Backup ban raha hai…","Creating backup…","بیک اپ بن رہا ہے…"],bk_dl:["Backup download ho gaya","Backup downloaded","بیک اپ ڈاؤن لوڈ ہو گیا"],
+bk_need:["Backup file aur password dono chahiye","Backup file and password are both required","بیک اپ فائل اور پاس ورڈ دونوں ضروری ہیں"],bk_not:["Yeh Vault ki backup file nahi hai.","This is not a Vault backup file.","یہ والٹ کی بیک اپ فائل نہیں ہے۔"],bk_bad:["Password ghalat hai ya file kharab hai.","Wrong password or damaged file.","پاس ورڈ غلط ہے یا فائل خراب ہے۔"],bk_ok:["Wapas aa gaya: {0} documents","Restored: {0} documents","واپس آ گیا: {0} دستاویزات"],
+ui_err:["Design files load nahi hue. Internet se ek dafa app kholein.","Design files did not load. Open the app once with internet.","ڈیزائن فائلیں لوڈ نہیں ہوئیں۔ انٹرنیٹ سے ایک بار ایپ کھولیں۔"],db_err:["Is browser mein data save nahi ho sakta (private mode band karein).","Data cannot be saved in this browser (turn off private mode).","اس براؤزر میں ڈیٹا محفوظ نہیں ہو سکتا (پرائیویٹ موڈ بند کریں)۔"],sv_err:["Save nahi ho saka. Mobile ki jagah check karein.","Could not save. Check your phone's storage.","محفوظ نہیں ہو سکا۔ موبائل کی جگہ چیک کریں۔"],mem_ok:["Member shamil ho gaya","Member added","فرد شامل ہو گیا"],
+skip:["Skip karein","Skip tour","چھوڑ دیں"],next:["Agla","Next","اگلا"],prev:["Pichla","Back","پچھلا"],finish:["Mukammal","Finish","مکمل"],
+t1t:["Khush aamdeed!","Welcome!","خوش آمدید!"],t1d:["Chhote se tour mein app ke mukhtalif hisse dekhein. Aap kabhi bhi 'Skip' dabaa sakte hain. Abhi sample (demo) data bhara gaya hai taake sab kuch nazar aaye.","A quick tour of the app. You can press 'Skip' at any time. We loaded sample (demo) data so you can see how everything looks.","ایپ کے مختلف حصوں کا مختصر دورہ۔ آپ کسی بھی وقت 'چھوڑ دیں' دبا سکتے ہیں۔ ابھی نمونہ (ڈیمو) ڈیٹا بھرا گیا ہے تاکہ سب کچھ نظر آئے۔"],
+t2t:["Dashboard ki ginti","Your overview","آپ کا خلاصہ"],t2d:["Yahan members, documents, qareeb aati expiry aur aane wale 30 din ke events ki tadaad nazar aati hai.","See your members, documents, soon-to-expire papers and events in the next 30 days at a glance.","یہاں افراد، دستاویزات، قریب آتی میعاد اور اگلے 30 دن کے ایونٹس کی تعداد نظر آتی ہے۔"],
+t3t:["Alerts","Alerts","الرٹس"],t3d:["Salgirah, shaadi ki saalgirah, events aur documents ki expiry yahan tarteeb se aate hain. WhatsApp ke button se mubarak bhej sakte hain.","Birthdays, anniversaries, events and document expiries appear here in order. Use the WhatsApp button to send greetings.","سالگرہ، شادی کی سالگرہ، ایونٹس اور دستاویزات کی میعاد یہاں ترتیب سے آتی ہے۔ واٹس ایپ کے بٹن سے مبارکباد بھیجیں۔"],
+t4t:["Jaldi shuru karein","Quick actions","فوری کام"],t4d:["Naya document, member ya event yahan se foran shamil karein.","Add a document, member or event from here in one tap.","نئی دستاویز، فرد یا ایونٹ یہاں سے فوراً شامل کریں۔"],
+t5t:["Documents","Documents","دستاویزات"],t5d:["Naam, number ya category se document dhoondhein. 'Dekhein' dabane par scan khul jata hai.","Search by name, number or category. Tap 'View' to open the scan.","نام، نمبر یا زمرے سے دستاویز ڈھونڈیں۔ 'دیکھیں' دبانے پر اسکین کھل جاتا ہے۔"],
+t6t:["Members","Members","افراد"],t6d:["Family ke afraad, unki salgirah aur shaadi ki tareekh yahan save hoti hai. Edit ke liye pencil dabayein.","Family members, birthdays and wedding dates are kept here. Tap the pencil to edit.","خاندان کے افراد، ان کی سالگرہ اور شادی کی تاریخ یہاں محفوظ ہوتی ہے۔ ترمیم کے لیے پنسل دبائیں۔"],
+t7t:["Events","Events","ایونٹس"],t7d:["Gari ki tax, admission ya koi bhi yaad dehani. 'Har saal' chunne par har saal alert aata hai.","Car tax, admissions or any reminder. Choose 'Repeat every year' for yearly alerts.","گاڑی کا ٹیکس، داخلہ یا کوئی بھی یاد دہانی۔ 'ہر سال دہرائیں' چننے پر ہر سال الرٹ آتا ہے۔"],
+t8t:["Backup","Backup","بیک اپ"],t8d:["Data sirf aap ke phone mein hai, is liye waqt waqt par backup zaroor lein.","Your data lives only on your phone, so back it up regularly.","ڈیٹا صرف آپ کے فون میں ہے، اس لیے وقتاً فوقتاً بیک اپ ضرور لیں۔"],
+t9t:["Zabaan aur madad","Language and help","زبان اور مدد"],t9d:["Yahan se zabaan (English, Urdu, Roman Urdu) badalein, tutorial dobara dekhein ya logout karein.","Switch language (English, Urdu, Roman Urdu), replay this tutorial or log out from here.","یہاں سے زبان (انگریزی، اردو، رومن اردو) بدلیں، ٹیوٹوریل دوبارہ دیکھیں یا لاگ آؤٹ کریں۔"],
+dm_h:["Demo data hata dein?","Delete the demo data?","ڈیمو ڈیٹا ہٹا دیں؟"],dm_p:["Yeh sirf namuna tha. Ab isay hata kar apna asal data shamil karein.","That was only a sample. Remove it now so you can add your own real data.","یہ صرف نمونہ تھا۔ اب اسے ہٹا کر اپنا اصل ڈیٹا شامل کریں۔"],dm_yes:["Demo data hatayein","Delete demo data","ڈیمو ڈیٹا ہٹائیں"],dm_no:["Abhi rehne dein","Keep for now","ابھی رہنے دیں"],
+dm_keep:["Theek hai. Jab chahein Dashboard par 'Demo data hatayein' dabayein.","OK. Press 'Delete demo data' on the Dashboard whenever you are ready.","ٹھیک ہے۔ جب چاہیں ڈیش بورڈ پر 'ڈیمو ڈیٹا ہٹائیں' دبائیں۔"],dm_conf:["Demo data hamesha ke liye hata dein?","Permanently delete the demo data?","ڈیمو ڈیٹا ہمیشہ کے لیے ہٹا دیں؟"],
+g1t:["Ab apna pehla member shamil karein","Now add your first family member","اب اپنا پہلا فرد شامل کریں"],g1d:["Demo data hat gaya. Sab se pehle apna ya family ke kisi fard ka naam aur salgirah shamil karein.","The demo data is gone. Start by adding yourself or a family member with a birthday.","ڈیمو ڈیٹا ہٹ گیا۔ سب سے پہلے اپنا یا خاندان کے کسی فرد کا نام اور سالگرہ شامل کریں۔"],g1b:["Member shamil karein","Add a member","فرد شامل کریں"],
+g2t:["Ab pehla document scan karein","Now scan your first document","اب پہلی دستاویز اسکین کریں"],g2d:["Bohat khoob! Ab camera se apna CNIC ya koi bhi zaroori document scan karke save karein.","Well done! Now scan your CNIC or any important document with the camera.","بہت خوب! اب کیمرے سے اپنا شناختی کارڈ یا کوئی بھی ضروری دستاویز اسکین کر کے محفوظ کریں۔"],g2b:["Document shamil karein","Add a document","دستاویز شامل کریں"],
+g3:["Mubarak ho! Aap ka vault shuru ho gaya. Backup lena na bhoolein.","Congratulations! Your vault is set up. Don't forget to make a backup.","مبارک ہو! آپ کا والٹ شروع ہو گیا۔ بیک اپ لینا نہ بھولیں۔"],later:["Baad mein","Later","بعد میں"],
+rel_f:["Walid","Father","والد"],rel_m:["Walida","Mother","والدہ"],rel_s:["Beta","Son","بیٹا"],rel_d:["Beti","Daughter","بیٹی"],
+dd1:["Namuna CNIC","Sample CNIC","نمونہ شناختی کارڈ"],dd2:["Namuna Driving License","Sample driving licence","نمونہ ڈرائیونگ لائسنس"],dd3:["Namuna Passport","Sample passport","نمونہ پاسپورٹ"],dd4:["Namuna School Result","Sample school result","نمونہ اسکول رزلٹ"],de1:["Gari ki token tax (namuna)","Car token tax (sample)","گاڑی کا ٹوکن ٹیکس (نمونہ)"]};
+const Q=[["Ghar eenton se nahi, apnon ke saath se banta hai.","A home is built not with bricks, but with the people in it.","گھر اینٹوں سے نہیں، اپنوں کے ساتھ سے بنتا ہے۔"],
+["Jis ghar mein bade ki izzat aur chhote se pyaar ho, wahan barkat khud chal kar aati hai.","Where elders are respected and little ones are loved, blessings come on their own.","جس گھر میں بڑوں کی عزت اور چھوٹوں سے پیار ہو، وہاں برکت خود چل کر آتی ہے۔"],
+["Maa baap ki dua woh daulat hai jo kisi bank mein nahi milti.","A parent's prayer is wealth no bank can hold.","ماں باپ کی دعا وہ دولت ہے جو کسی بینک میں نہیں ملتی۔"],
+["Khandaan woh jagah hai jahan aap ko jaisa hai waisa qubool kiya jata hai.","Family is where you are accepted exactly as you are.","خاندان وہ جگہ ہے جہاں آپ کو جیسا ہے ویسا قبول کیا جاتا ہے۔"],
+["Ek saath baith kar khana khana, sab se saste aur sab se qeemti lamhon mein se ek hai.","Sharing a meal together is one of the cheapest and most precious moments.","ایک ساتھ بیٹھ کر کھانا کھانا سب سے سستے اور سب سے قیمتی لمحوں میں سے ایک ہے۔"],
+["Rishte nibhane ke liye waqt dena parta hai, sirf naam ka rishta kaafi nahi.","Relationships need your time; the name of a bond is not enough.","رشتے نبھانے کے لیے وقت دینا پڑتا ہے، صرف نام کا رشتہ کافی نہیں۔"],
+["Mushkil waqt mein jo khandaan saath khara ho, wohi asal sarmaya hai.","A family that stands with you in hard times is the real treasure.","مشکل وقت میں جو خاندان ساتھ کھڑا ہو، وہی اصل سرمایہ ہے۔"],
+["Bachon ko paise se zyada waqt dein, yeh woh nivesh hai jis ka phal umar bhar milta hai.","Give children more time than money; it is an investment that pays for a lifetime.","بچوں کو پیسے سے زیادہ وقت دیں، یہ وہ سرمایہ کاری ہے جس کا پھل عمر بھر ملتا ہے۔"],
+["Ghar ka sukoon lafzon ki narmi se shuru hota hai.","The peace of a home begins with gentle words.","گھر کا سکون لفظوں کی نرمی سے شروع ہوتا ہے۔"],
+["Choti si maafi, bade se bade jhagre ko khatam kar deti hai.","One small apology can end the biggest quarrel.","چھوٹی سی معافی بڑے سے بڑے جھگڑے کو ختم کر دیتی ہے۔"],
+["Khandaan ki mazbooti ek dusre ki kamyabi par khush hone mein hai.","A family is strong when it celebrates each other's success.","خاندان کی مضبوطی ایک دوسرے کی کامیابی پر خوش ہونے میں ہے۔"],
+["Aaj ka ek phone call kisi apne ke liye bohat qeemti ho sakta hai.","One phone call today can mean the world to someone you love.","آج کا ایک فون کال کسی اپنے کے لیے بہت قیمتی ہو سکتا ہے۔"],
+["Waqt guzar jata hai, yaadein reh jati hain. Inhein mehfooz rakhein.","Time passes, memories remain. Keep them safe.","وقت گزر جاتا ہے، یادیں رہ جاتی ہیں۔ انہیں محفوظ رکھیں۔"],
+["Apne documents sambhal kar rakhna bhi apne khandaan se mohabbat ki ek shakal hai.","Keeping your family's documents safe is also a way of showing love.","اپنے کاغذات سنبھال کر رکھنا بھی اپنے خاندان سے محبت کی ایک شکل ہے۔"],
+["Barish mein ek hi chhatri tale chalne wale kabhi akele nahi hote.","Those who share one umbrella in the rain are never alone.","بارش میں ایک ہی چھتری تلے چلنے والے کبھی اکیلے نہیں ہوتے۔"],
+["Bachay sunte kam aur dekhte zyada hain, jo banna chahte hain wohi banein.","Children listen less and watch more, so be what you want them to become.","بچے سنتے کم اور دیکھتے زیادہ ہیں، جو بنانا چاہتے ہیں وہی بنیں۔"],
+["Khushiyan baantne se barhti hain, aur khandaan se behtar baantne wali jagah koi nahi.","Joy grows when shared, and there is no better place to share it than family.","خوشیاں بانٹنے سے بڑھتی ہیں، اور خاندان سے بہتر بانٹنے کی جگہ کوئی نہیں۔"],
+["Buzurgon ke tajurbe ki roshni mein chalne wale andheron mein nahi bhatakte.","Those who walk in the light of their elders' experience do not lose their way.","بزرگوں کے تجربے کی روشنی میں چلنے والے اندھیروں میں نہیں بھٹکتے۔"],
+["Har kamyab insaan ke peeche ek dua dene wala ghar hota hai.","Behind every successful person is a home full of prayers.","ہر کامیاب انسان کے پیچھے دعا دینے والا گھر ہوتا ہے۔"],
+["Jo ghar ek dusre ko sunta hai, wahan deewarein nahi, pul banay jate hain.","In a home that listens, bridges are built instead of walls.","جو گھر ایک دوسرے کو سنتا ہے، وہاں دیواریں نہیں، پل بنائے جاتے ہیں۔"]];
+let L=+(localStorage.getItem('L')??0);
+const t=(k,...a)=>{const v=K[k];let s=v?(v[L]??v[0]):k;a.forEach((x,i)=>s=s.split('{'+i+'}').join(x));return s};
+const setT=(e,s)=>{let n=[...e.childNodes].reverse().find(x=>x.nodeType===3);if(!n){n=document.createTextNode('');e.append(n)}n.textContent=s};
+const TE=new TextEncoder(),b64=u=>{let s='';u=new Uint8Array(u);for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(s)};
+const fd=s=>s?s.split('-').reverse().join('-'):'';
+const CATS=['CNIC / B-Form','Driving License','Passport / Visa','Education','Medical Report','Vehicle Registration','Property / Legal','Nikah Nama / Family Registration','Other'];
+const catN=c=>{const i=CATS.indexOf(c);return i<0?c:t('cat'+i)};
+const dtl=d=>d.tk?t(d.tk):d.title,mrl=m=>m.rk?t(m.rk):m.relation;
+function toast(x){if(!window.bootstrap)return alert(x);const e=document.createElement('div');e.className='toast text-bg-dark border-0';e.innerHTML=`<div class="toast-body">${esc(x)}</div>`;$('#tc').append(e);new bootstrap.Toast(e,{delay:4000}).show();e.addEventListener('hidden.bs.toast',()=>e.remove())}
+async function run(f){try{await f()}catch(e){toast(e.message||String(e))}}
+const M=id=>{if(!window.bootstrap)throw new Error(t('ui_err'));return bootstrap.Modal.getOrCreateInstance($(id))};
+/* ---- IndexedDB ---- */
+const DB=new Promise((res,rej)=>{const r=indexedDB.open('fvault',2);r.onupgradeneeded=()=>{for(const n of ['members','docs','events'])if(!r.result.objectStoreNames.contains(n))r.result.createObjectStore(n,{keyPath:'id'})};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(new Error(t('db_err')))});
+const tx=async(s,m,f)=>{const d=await DB;return new Promise((res,rej)=>{const q0=d.transaction(s,m),q=f(q0.objectStore(s));q0.oncomplete=()=>res(q&&q.result);q0.onerror=()=>rej(new Error(t('sv_err')))})};
+const all=s=>tx(s,'readonly',o=>o.getAll()),put=(s,v)=>tx(s,'readwrite',o=>o.put(v)),del=(s,k)=>tx(s,'readwrite',o=>o.delete(k));
+let members=[],docs=[],events=[],pending=[],mode='login',qi=Math.floor(Date.now()/864e5),lqi=0;
+async function load(){members=await all('members');events=await all('events');docs=(await all('docs')).sort((a,b)=>b.added.localeCompare(a.added))}
+const hasDemo=()=>[...members,...docs,...events].some(x=>x.demo);
+/* ---- Language ---- */
+const setQ=()=>{$('#dq').textContent=Q[qi%Q.length][L]};
+function lockTexts(){const lg=mode==='login';$('#lt').textContent=t(lg?'lt_login':'lt_setup');$('#ld').textContent=t(lg?'ld_login':'ld_setup');$('#lok').textContent=t(lg?'lt_login':'lt_setup')}
+function applyLang(){const h=document.documentElement;h.lang=['ur-Latn','en','ur'][L];h.dir=L===2?'rtl':'ltr';
+ const href='https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap'+(L===2?'.rtl':'')+'.min.css';if($('#bscss').getAttribute('href')!==href)$('#bscss').setAttribute('href',href);
+ $$('[data-i]').forEach(e=>setT(e,t(e.dataset.i)));$$('[data-p]').forEach(e=>e.placeholder=t(e.dataset.p));
+ $$('[data-lang]').forEach(b=>b.classList.toggle('active',+b.dataset.lang===L));document.title=t('app');lockTexts();setQ();$('#lq').textContent=Q[lqi][L];
+ if(!$('#app').classList.contains('hide')){fill();render()}if(ti>=0)place(tel)}
+$$('[data-lang]').forEach(b=>b.onclick=()=>{L=+b.dataset.lang;localStorage.setItem('L',L);applyLang()});
+/* ---- Login, recovery ---- */
+async function hsh(p,salt){const k=await crypto.subtle.importKey('raw',TE.encode(p),'PBKDF2',false,['deriveBits']);return b64(await crypto.subtle.deriveBits({name:'PBKDF2',salt:TE.encode(salt),iterations:100000,hash:'SHA-256'},k,256))}
+async function setSecret(x,v){const s=b64(crypto.getRandomValues(new Uint8Array(8)));localStorage.setItem(x+'s',s);localStorage.setItem(x+'h',await hsh(v,s))}
+const chk=async(x,v)=>!!localStorage.getItem(x+'h')&&await hsh(v,localStorage.getItem(x+'s'))===localStorage.getItem(x+'h');
+const RA='ABCDEFGHJKMNPQRSTUVWXYZ23456789',norm=c=>c.toUpperCase().replace(/[^A-Z0-9]/g,'');
+const newCode=()=>{const a=crypto.getRandomValues(new Uint8Array(16));return[0,4,8,12].map(i=>[...a.slice(i,i+4)].map(x=>RA[x%RA.length]).join('')).join('-')};
+function lockUI(v){if(localStorage.getItem('ph')&&!localStorage.getItem('un'))['ph','ps'].forEach(k=>localStorage.removeItem(k));
+ const has=!!localStorage.getItem('ph');mode=v||(has?'login':'setup');members=[];docs=[];events=[];pending=[];ti=-1;$('#tour').classList.add('hide');
+ $('#lock').classList.remove('hide');$('#app').classList.add('hide');$('#lf').classList.toggle('hide',mode==='reset');$('#rf').classList.toggle('hide',mode!=='reset');
+ $$('#lf input,#rf input').forEach(i=>{if(i.type!=='checkbox')i.value=''});$('#un').value=localStorage.getItem('un')||'';$('#sp').checked=false;$('#pw').type=$('#pw2').type='password';
+ lqi=Math.floor(Math.random()*Q.length);$('#lq').textContent=Q[lqi][L];lockTexts();
+ $('#pw').autocomplete=mode==='login'?'current-password':'new-password';$('#pw2f').classList.toggle('hide',mode==='login');$('#lfg').classList.toggle('hide',mode!=='login');
+ setTimeout(()=>$(mode==='reset'?'#rc':mode==='login'?'#pw':'#un').focus(),50)}
+async function login(){const u=$('#un').value.trim(),p=$('#pw').value;if(!u)return toast(t('tn'));
+ if(mode==='setup'){if(p.length<6)return toast(t('pw6'));if(p!==$('#pw2').value)return toast(t('pwm'));localStorage.setItem('un',u);await setSecret('p',p);localStorage.removeItem('rh')}
+ else if(u.toLowerCase()!==localStorage.getItem('un').toLowerCase()||!await chk('p',p))return toast(t('bad'));
+ await enter()}
+async function enter(){await licInit();$('#lock').classList.add('hide');$('#app').classList.remove('hide');$('#who').textContent=localStorage.getItem('un');$('#pw').value='';await load();fill();setQ();setView('dash');
+ if(!localStorage.getItem('rh'))showRecovery();else onboard();notify(agenda().filter(i=>i.banner));if(licSt().k==='exp')setTimeout(payOpen,900)}
+$('#lf').onsubmit=e=>{e.preventDefault();run(login)};
+$('#sp').onchange=e=>{$('#pw').type=$('#pw2').type=e.target.checked?'text':'password'};
+$('#lfg').onclick=()=>lockUI('reset');$('#rb').onclick=()=>lockUI();
+$('#rf').onsubmit=e=>{e.preventDefault();run(async()=>{const n=$('#np').value;if(!await chk('r',norm($('#rc').value)))return toast(t('badc'));
+ if(n.length<6)return toast(t('pw6'));if(n!==$('#np2').value)return toast(t('pwm'));await setSecret('p',n);lockUI('login');toast(t('pwc'))})};
+$('#rw').onclick=()=>run(async()=>{if(!confirm(t('wipe')))return;for(const s of ['members','docs','events'])for(const x of await all(s))await del(s,x.id);['ph','ps','un','rh','rs','onb','guide'].forEach(k=>localStorage.removeItem(k));lockUI()});
+$('#lk').onclick=()=>lockUI('login');
+let hid=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)hid=Date.now();else{if(hid&&Date.now()-hid>120000&&$('#lock').classList.contains('hide'))lockUI('login');hid=0}});
+let rcode='';
+function showRecovery(){rcode=newCode();$('#rcode').textContent=rcode;$('#rok').checked=false;$('#rsave').disabled=true;M('#mrec').show()}
+$('#rok').onchange=e=>$('#rsave').disabled=!e.target.checked;
+$('#rsave').onclick=()=>run(async()=>{await setSecret('r',norm(rcode));M('#mrec').hide();toast(t('recok'));setTimeout(onboard,400)});
+$('#rcopy').onclick=async()=>{try{await navigator.clipboard.writeText(rcode);toast(t('copied'))}catch{toast(t('copyf'))}};
+$('#rdl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['Family Documents Vault\nRecovery Code: '+rcode],{type:'text/plain'}));a.download='recovery-code.txt';a.click()};
+/* ---- Navigation ---- */
+function setView(v){['dash','docs','mem','evt','bak'].forEach(x=>$('#v-'+x).classList.toggle('hide',x!==v));$$('#bn button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));if(ti<0)scrollTo(0,0);render()}
+$('#nq').onclick=()=>{qi++;setQ()};
+$$('#bn button').forEach(b=>b.onclick=()=>setView(b.dataset.v));
+function fill(){const cv=$('#fc').value;$('#fc').innerHTML=`<option value="">${t('allc')}</option>`+CATS.map(c=>`<option value="${esc(c)}">${esc(catN(c))}</option>`).join('');$('#fc').value=cv;
+ $('#dc').innerHTML=CATS.map(c=>`<option value="${esc(c)}">${esc(catN(c))}</option>`).join('');
+ $('#dm').innerHTML=members.map(m=>`<option value="${m.id}">${esc(m.name)} (${esc(mrl(m))})</option>`).join('')||`<option value="">${t('no_first')}</option>`}
+/* ---- Alerts ---- */
+function occ(ds){const[y,m,d]=ds.split('-').map(Number),n0=new Date();n0.setHours(0,0,0,0);let yr=n0.getFullYear(),dt=new Date(yr,m-1,d);if(dt<n0){yr++;dt=new Date(yr,m-1,d)}return{n:Math.round((dt-n0)/864e5),yr,y}}
+const wa=(p,x)=>{if(!p)return'';p=p.replace(/\D/g,'');if(p[0]==='0')p='92'+p.slice(1);return`https://wa.me/${p}?text=${encodeURIComponent(x)}`};
+function agenda(){const A=[],n0=new Date();n0.setHours(0,0,0,0);
+ members.forEach(m=>{if(m.dob){const o=occ(m.dob);A.push({n:o.n,ic:'bi-cake2',c:'primary',title:t('a_bday',m.name),sub:t('a_age',o.yr-o.y),w:wa(m.phone,t('w_bday',m.name))})}
+  if(m.anniv){const o=occ(m.anniv);A.push({n:o.n,ic:'bi-heart-fill',c:'danger',title:t('a_ann',m.name),sub:t('a_annn',o.yr-o.y),w:wa(m.phone,t('w_ann',m.name))})}});
+ events.forEach(e=>{let n;if(e.yearly)n=occ(e.date).n;else{const[y,m,d]=e.date.split('-').map(Number);n=Math.round((new Date(y,m-1,d)-n0)/864e5)}if(n>=0)A.push({n,ic:'bi-calendar-event',c:'success',title:dtl(e),sub:e.note||fd(e.date)})});
+ docs.forEach(d=>{if(d.expiry){const[y,m,dd]=d.expiry.split('-').map(Number),n=Math.round((new Date(y,m-1,dd)-n0)/864e5);if(n<=60)A.push({n,ic:'bi-exclamation-triangle-fill',c:n<=7?'danger':'warning',title:t('a_exp',dtl(d)),sub:((members.find(x=>x.id===d.memberId)||{}).name||'')+' · '+catN(d.category),doc:1})}});
+ A.forEach(i=>i.banner=i.doc?i.n<=7:i.n===0);return A.filter(i=>i.doc||i.n<=30).sort((a,b)=>a.n-b.n)}
+const bd=n=>n<0?t('bd_exp'):n===0?t('bd_0'):n===1?t('bd_1'):t('bd_n',n);
+function notify(it){if(!('Notification' in window)||Notification.permission!=='granted'||!it.length)return;navigator.serviceWorker?.ready.then(r=>r.showNotification(t('app'),{body:it.map(i=>i.title).join('\n'),icon:'icon.svg'})).catch(()=>{})}
+/* ---- Render ---- */
+const em=x=>`<div class="text-center text-secondary py-4"><svg width="130" height="104" style="--f1:#17344f;--f2:#b3873a;--f3:#9fb1c0" aria-hidden="true"><use href="#tree"/></svg><p class="mt-2 mb-0">${x}</p></div>`;
+function status(d){if(!d)return'';const n=Math.floor((new Date(d)-Date.now())/864e5);return n<0?[t('bd_exp'),'danger']:n<=60?[t('ex_left',n),'warning']:[t('ex_on',fd(d)),'success']}
+function render(){licBanner();const nm=id=>(members.find(m=>m.id===id)||{name:'?'}).name;if($('#app').classList.contains('hide'))return;
+ const A=agenda();$('#hi').textContent=t('hello',localStorage.getItem('un')||'');$('#dt').textContent=new Date().toLocaleDateString(['en-GB','en-GB','ur-PK'][L],{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ const B=A.filter(i=>i.banner);$('#today').innerHTML=B.length?`<div class="alert alert-warning d-flex gap-2"><i class="bi bi-bell-fill"></i><div><b>${t('ta')}</b>${B.map(i=>`<div>${esc(i.title)} (${esc(bd(i.n))})</div>`).join('')}</div></div>`:'';
+ $('#nt').innerHTML=('Notification' in window&&Notification.permission==='default')?`<div class="alert alert-info d-flex justify-content-between align-items-center gap-2"><span class="small">${t('notif')}</span><button class="btn btn-sm btn-primary" onclick="Notification.requestPermission().then(render)">${t('on')}</button></div>`:'';
+ $('#demob').innerHTML=hasDemo()?`<div class="alert alert-secondary d-flex justify-content-between align-items-center gap-2 flex-wrap"><span><i class="bi bi-info-circle me-1"></i>${t('demo_b')}</span><button class="btn btn-sm btn-danger" onclick="run(askDel)">${t('demo_del')}</button></div>`:'';
+ const ex=A.filter(i=>i.doc).length,up=A.filter(i=>!i.doc).length;
+ $('#stats').innerHTML=[['s_mem',members.length,'bi-people'],['s_doc',docs.length,'bi-folder2-open'],['s_exp',ex,'bi-exclamation-triangle'],['s_up',up,'bi-calendar-check']].map(s=>`<div class="col-6 col-md-3"><div class="card stat shadow-sm"><div class="card-body py-3"><div class="text-secondary small"><i class="bi ${s[2]} me-1"></i>${t(s[0])}</div><div class="n">${s[1]}</div></div></div></div>`).join('');
+ $('#agenda').innerHTML=A.map(i=>`<div class="list-group-item d-flex align-items-center gap-3"><span class="ico bg-${i.c}-subtle text-${i.c}"><i class="bi ${i.ic}"></i></span><div class="flex-grow-1"><div class="fw-semibold">${esc(i.title)}</div><div class="small text-secondary">${esc(i.sub)}</div></div>${i.w?`<a class="btn btn-sm btn-outline-success" target="_blank" rel="noopener" href="${i.w}"><i class="bi bi-whatsapp"></i></a>`:''}<span class="badge text-bg-${i.c}">${esc(bd(i.n))}</span></div>`).join('')||`<div class="list-group-item text-secondary">${t('no_al')}</div>`;
+ const q=$('#q').value.toLowerCase(),c=$('#fc').value,D=docs.filter(d=>(!c||d.category===c)&&(`${dtl(d)} ${d.number} ${catN(d.category)} ${nm(d.memberId)}`.toLowerCase().includes(q)));
+ $('#list').innerHTML=D.map(d=>{const s=status(d.expiry);return`<div class="card mb-2 shadow-sm"><div class="card-body d-flex justify-content-between gap-2 flex-wrap"><div><div class="fw-semibold">${esc(dtl(d))}</div><div class="small text-secondary">${esc(nm(d.memberId))} · ${esc(catN(d.category))}${d.number?' · '+esc(d.number):''} · ${t('pg',d.files.length)}</div>${s?`<span class="badge text-bg-${s[1]} mt-1">${esc(s[0])}</span>`:''}</div>
+ <div class="d-flex gap-1 align-items-start"><button class="btn btn-sm btn-primary" onclick="run(()=>view('${d.id}'))"><i class="bi bi-eye me-1"></i>${t('view')}</button><button class="btn btn-sm btn-outline-danger" onclick="run(()=>rm('docs','${d.id}'))"><i class="bi bi-trash"></i></button></div></div></div>`}).join('')||em(t('no_docs'));
+ $('#mlist').innerHTML=members.map(m=>`<div class="card mb-2 shadow-sm"><div class="card-body d-flex justify-content-between gap-2 flex-wrap"><div><div class="fw-semibold">${esc(m.name)} <span class="text-secondary fw-normal">(${esc(mrl(m))})</span></div><div class="small text-secondary">${t('m_docs',docs.filter(d=>d.memberId===m.id).length)}${m.dob?' · '+t('m_b',fd(m.dob)):''}${m.anniv?' · '+t('m_a',fd(m.anniv)):''}${m.phone?' · '+esc(m.phone):''}</div></div>
+ <div class="d-flex gap-1 align-items-start"><button class="btn btn-sm btn-outline-primary" onclick="openMem('${m.id}')"><i class="bi bi-pencil"></i></button><button class="btn btn-sm btn-outline-danger" onclick="run(()=>rmm('${m.id}'))"><i class="bi bi-trash"></i></button></div></div></div>`).join('')||em(t('no_mem'));
+ $('#elist').innerHTML=events.map(e=>`<div class="card mb-2 shadow-sm"><div class="card-body d-flex justify-content-between align-items-center gap-2"><div><div class="fw-semibold">${esc(dtl(e))}</div><div class="small text-secondary">${fd(e.date)}${e.yearly?' · '+t('yr'):''}${e.note?' · '+esc(e.note):''}</div></div><button class="btn btn-sm btn-outline-danger" onclick="run(()=>rm('events','${e.id}'))"><i class="bi bi-trash"></i></button></div></div>`).join('')||em(t('no_evt'))}
+let urls=[];
+async function view(id){const d=docs.find(x=>x.id===id);$('#vt').textContent=dtl(d);urls=d.files.map(f=>URL.createObjectURL(f.blob));
+ $('#vb').innerHTML=d.files.map((f,i)=>f.type.startsWith('image/')?`<img src="${urls[i]}" alt="">`:`<iframe src="${urls[i]}"></iframe>`).join('')+`<button class="btn btn-outline-primary btn-sm" id="shr"><i class="bi bi-share me-1"></i>${t('share')}</button>`;
+ $('#shr').onclick=()=>run(async()=>{const fl=d.files.map(f=>new File([f.blob],f.name,{type:f.type}));if(navigator.canShare&&navigator.canShare({files:fl}))await navigator.share({files:fl,title:dtl(d),text:docText(d)});else toast(t('no_share'))});M('#mview').show()}
+$('#mview').addEventListener('hidden.bs.modal',()=>{urls.forEach(URL.revokeObjectURL);urls=[];$('#vb').innerHTML=''});
+async function rm(s,id){const x=(s==='docs'?docs:events).find(v=>v.id===id);if(!confirm(t('conf_del',dtl(x))))return;await del(s,id);await load();render();toast(t('deleted'))}
+async function rmm(id){if(docs.some(d=>d.memberId===id))return toast(t('mem_has'));if(!confirm(t('conf_mem')))return;await del('members',id);await load();fill();render()}
+/* ---- Forms ---- */
+function openDoc(){if(!canW())return payOpen();fill();pending=[];$('#pc').textContent=t('pc0');M('#mdoc').show()}
+function openMem(id){if(!canW())return payOpen();const m=members.find(x=>x.id===id)||{};$('#mi').value=m.id||'';$('#mn').value=m.name||'';$('#mr').value=m.rk?t(m.rk):m.relation||'';$('#mb').value=m.dob||'';$('#ma').value=m.anniv||'';$('#mp').value=m.phone||'';M('#mmem').show()}
+function openEvt(){if(!canW())return payOpen();$('#fevt').reset();M('#mevt').show()}
+$('#fmem').onsubmit=e=>{e.preventDefault();run(async()=>{const old=members.find(x=>x.id===$('#mi').value)||{};await put('members',{id:old.id||'m'+Date.now(),name:$('#mn').value.trim(),relation:$('#mr').value.trim()||'-',dob:$('#mb').value,anniv:$('#ma').value,phone:$('#mp').value.trim(),...(old.demo?{demo:1}:{})});M('#mmem').hide();await load();fill();render();toast(t('saved'));
+ if(localStorage.getItem('guide')==='mem'){localStorage.setItem('guide','doc');setTimeout(()=>showGuide('doc'),600)}})};
+$('#fevt').onsubmit=e=>{e.preventDefault();run(async()=>{await put('events',{id:'e'+Date.now(),title:$('#et').value.trim(),date:$('#ed').value,yearly:$('#ey').checked,note:$('#en').value.trim()});M('#mevt').hide();await load();render();toast(t('evt_ok'))})};
+$('#q').oninput=$('#fc').onchange=render;
+async function shrink(f){if(!f.type.startsWith('image/'))return f;try{const i=await createImageBitmap(f),k=Math.min(1,1500/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(b=>r(b||f),'image/jpeg',.7))}catch{return f}}
+$('#bcam').onclick=()=>$('#dcam').click();$('#bgal').onclick=()=>$('#df').click();
+for(const s of ['#dcam','#df'])$(s).onchange=e=>{pending.push(...e.target.files);e.target.value='';$('#pc').textContent=t('pcn',pending.length)};
+$('#fdoc').onsubmit=e=>{e.preventDefault();run(async()=>{const m=$('#dm').value,x=$('#dtt').value.trim();if(!m)return toast(t('no_first'));if(!x||!pending.length)return toast(t('nreq'));
+ toast(t('saving'));const files=[];for(const f of pending){const b=await shrink(f);files.push({blob:b,type:b.type||f.type,name:f.name.replace(/\.\w+$/,'')+(b.type==='image/jpeg'?'.jpg':f.name.match(/\.\w+$/)?.[0]||'')})}
+ await put('docs',{id:'d'+Date.now(),memberId:m,category:$('#dc').value,title:x,number:$('#dn').value.trim(),expiry:$('#de').value,files,added:new Date().toISOString()});
+ pending=[];$('#fdoc').reset();M('#mdoc').hide();await load();render();toast(t('saved'));if(localStorage.getItem('guide')==='doc'){localStorage.removeItem('guide');setTimeout(()=>toast(t('g3')),1200)}})};
+/* ---- Demo data, tour, guide ---- */
+const dOff=(n,y)=>{const d=new Date();d.setDate(d.getDate()+n);return(y||d.getFullYear())+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const svgDoc=(a,col)=>new Blob([`<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400"><rect width="640" height="400" rx="24" fill="${col}"/><rect x="36" y="110" width="150" height="190" rx="12" fill="#fff" opacity=".85"/><g fill="#fff" opacity=".9"><rect x="220" y="120" width="320" height="22" rx="8"/><rect x="220" y="168" width="260" height="22" rx="8"/><rect x="220" y="216" width="300" height="22" rx="8"/></g><text x="36" y="70" font-size="34" font-family="Arial" fill="#fff" font-weight="700">SAMPLE ${a}</text><text x="36" y="360" font-size="22" font-family="Arial" fill="#fff" opacity=".85">DEMO DATA - NOT A REAL DOCUMENT</text></svg>`],{type:'image/svg+xml'});
+async function seedDemo(){const now=new Date().toISOString(),P=[['Ahmed Khan','rel_f',dOff(3,1985),dOff(10,2009)],['Fatima Khan','rel_m',dOff(40,1988),''],['Ali Khan','rel_s',dOff(120,2012),''],['Sara Khan','rel_d',dOff(200,2015),'']];
+ for(const[i,p]of P.entries())await put('members',{id:'md'+i,name:p[0],relation:'',rk:p[1],dob:p[2],anniv:p[3],phone:'',demo:1});
+ const D=[['md0',0,'dd1','CNIC','#17344f',dOff(700),'35202-1234567-1'],['md0',1,'dd2','LICENSE','#2d6a4f',dOff(15),'LHR-123456'],['md1',2,'dd3','PASSPORT','#7a3b3b',dOff(-5),'AB1234567'],['md2',3,'dd4','SCHOOL RESULT','#6b4e16','','']];
+ for(const[i,d]of D.entries())await put('docs',{id:'dd'+i,memberId:d[0],category:CATS[d[1]],title:'',tk:d[2],number:d[6],expiry:d[5],files:[{blob:svgDoc(d[3],d[4]),type:'image/svg+xml',name:'sample.svg'}],added:now,demo:1});
+ await put('events',{id:'ed0',title:'',tk:'de1',date:dOff(20),yearly:true,note:'',demo:1})}
+async function deleteDemo(){for(const s of ['members','docs','events'])for(const x of await all(s))if(x.demo)await del(s,x.id);await load();fill();render();toast(t('deleted'))}
+const askDel=async()=>{if(!confirm(t('dm_conf')))return;await deleteDemo();startGuide()};
+function onboard(){if(localStorage.getItem('onb'))return;run(async()=>{if(!members.length&&!docs.length&&!events.length){await seedDemo();await load();fill();render()}tour(0)})}
+const TS=[{k:'t1'},{v:'dash',s:['#stats'],k:'t2'},{v:'dash',s:['#agenda'],k:'t3'},{v:'dash',s:['#qa'],k:'t4'},{v:'docs',s:['#v-docs .row'],k:'t5'},{v:'mem',s:['#mlist .card','#mlist'],k:'t6'},{v:'evt',s:['#elist .card','#elist'],k:'t7'},{v:'bak',s:['#bex'],k:'t8'},{s:['.top .dropdown button'],k:'t9'}];
+let ti=-1,tel=null;
+function tour(i){ti=i;if(i>=TS.length)return endTour();const st=TS[i];$('#tour').classList.remove('hide');if(st.v)setView(st.v);
+ setTimeout(()=>{tel=st.s?st.s.map(x=>$(x)).find(Boolean):null;if(tel)tel.scrollIntoView({block:'center'});setTimeout(()=>place(tel),tel?300:0)},80)}
+function place(el){if(ti<0)return;const sp=$('#tspot'),c=$('#tcard'),st=TS[ti];$('#tp').textContent=(ti+1)+' / '+TS.length;$('#tt').textContent=t(st.k+'t');$('#td').textContent=t(st.k+'d');
+ $('#tbk').classList.toggle('invisible',ti===0);$('#tnx').textContent=t(ti===TS.length-1?'finish':'next');
+ if(el){const r=el.getBoundingClientRect(),p=6,low=r.top+r.height/2>innerHeight/2;Object.assign(sp.style,{display:'block',top:r.top-p+'px',left:r.left-p+'px',width:r.width+2*p+'px',height:r.height+2*p+'px'});$('#tblk').style.background='transparent';
+  c.style.top=low?'70px':'auto';c.style.bottom=low?'auto':'84px';c.style.transform='translateX(-50%)'}
+ else{sp.style.display='none';$('#tblk').style.background='rgba(10,20,30,.68)';c.style.top='50%';c.style.bottom='auto';c.style.transform='translate(-50%,-50%)'}}
+addEventListener('resize',()=>place(tel));
+$('#tnx').onclick=()=>tour(ti+1);$('#tbk').onclick=()=>tour(ti-1);$('#tsk').onclick=endTour;$('#rt').onclick=()=>tour(0);
+function endTour(){ti=-1;tel=null;$('#tour').classList.add('hide');$('#tspot').style.display='none';setView('dash');
+ if(!localStorage.getItem('onb')){localStorage.setItem('onb','1');if(hasDemo())M('#mdemo').show()}}
+$('#dmyes').onclick=()=>run(async()=>{M('#mdemo').hide();await deleteDemo();setTimeout(startGuide,500)});
+$('#dmno').onclick=()=>{M('#mdemo').hide();toast(t('dm_keep'))};
+function showGuide(s){const g=s==='mem';$('#gt').textContent=t(g?'g1t':'g2t');$('#gd').textContent=t(g?'g1d':'g2d');$('#gb').textContent=t(g?'g1b':'g2b');$('#gb').onclick=()=>{M('#mguide').hide();setTimeout(()=>g?openMem():openDoc(),400)};M('#mguide').show()}
+const startGuide=()=>{localStorage.setItem('guide','mem');showGuide('mem')};
+/* ---- Encrypted backup ---- */
+async function key(pw,salt){const k=await crypto.subtle.importKey('raw',TE.encode(pw),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:200000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+const toURL=b=>new Promise(r=>{const x=new FileReader();x.onload=()=>r(x.result);x.readAsDataURL(b)});
+$('#bex').onclick=()=>run(async()=>{const pw=$('#bp').value;if(pw.length<6)return toast(t('pw6'));toast(t('bk_mk'));
+ const data=JSON.stringify({members,events,docs:await Promise.all(docs.map(async d=>({...d,files:await Promise.all(d.files.map(async f=>({...f,blob:await toURL(f.blob)})))})))});
+ const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+ const z='CompressionStream' in window,raw=TE.encode(data),ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},await key(pw,salt),z?await gz(raw,1):raw);
+ const f=new File([TE.encode(z?'FVB2':'FVB1'),salt,iv,ct],'family-vault-backup-'+new Date().toISOString().slice(0,10)+'.fvb',{type:'application/octet-stream'});
+ if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:t('app')});return}catch(e){if(e.name==='AbortError')return}}
+ const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();toast(t('bk_dl'))});
+$('#bim').onclick=()=>run(async()=>{const f=$('#bf').files[0],pw=$('#bp2').value;if(!f||!pw)return toast(t('bk_need'));
+ const u=new Uint8Array(await f.arrayBuffer());const mg=new TextDecoder().decode(u.slice(0,4));if(mg!=='FVB1'&&mg!=='FVB2')throw new Error(t('bk_not'));
+ let pt;try{pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(20,32)},await key(pw,u.slice(4,20)),u.slice(32))}catch{throw new Error(t('bk_bad'))}
+ if(mg==='FVB2')pt=await gz(new Uint8Array(pt),0);const j=JSON.parse(new TextDecoder().decode(pt));for(const m of j.members)await put('members',m);for(const e of j.events||[])await put('events',e);
+ for(const d of j.docs){for(const x of d.files)x.blob=await (await fetch(x.blob)).blob();await put('docs',d)}
+ await load();fill();render();toast(t('bk_ok',j.docs.length))});
+/* ---- License (trial / paid), WhatsApp ---- */
+const CFG={wa:'923041291775',pay:'03041291775',acct:'JazzCash / Easypaisa',mo:100,yr:500,trial:15,pub:{"kty":"EC","crv":"P-256","x":"xI_5bAkn7x2lJ5WafkzmRnMcwf3LLIsy7xn54toVnV4","y":"dtUpDqF0wKbHUwxDEtKBc5OR_sS-DET0b_djZioeAh4"}};
+Object.assign(K,{
+lc_trial:["Free trial: {0} din baqi","Free trial: {0} days left"],lc_paid:["Premium active: {0} din baqi","Premium active: {0} days left"],
+lc_exp:["Trial khatam ho gaya. Naya data shamil karne ke liye upgrade karein (purana data mehfooz hai).","Trial ended. Upgrade to add new data (your existing data is safe)."],
+lc_up:["Upgrade","Upgrade"],lc_renew:["Renew","Renew"],lc_mo:["Mahana (1 month)","Monthly (1 month)"],lc_yr:["Salana (1 saal)","Yearly (1 year)"],lc_pay:["Chunein","Choose"],
+lc_how:["Pehle {0} par {1} account mein payment bhejein, phir plan chun kar WhatsApp par screenshot bhejein. Activation code aaye to neeche paste karein.","First send the payment to {0}: {1}, then choose a plan and send the screenshot on WhatsApp. Paste the activation code below."],
+lc_code:["Activation code yahan paste karein","Paste activation code here"],lc_act:["Activate karein","Activate"],lc_bad:["Code ghalat hai, is device ka nahi, ya expire ho chuka.","Invalid code, wrong device, or expired."],lc_ok:["Premium active ho gaya. Shukriya!","Premium activated. Thank you!"],
+wa_h:["WhatsApp par bhejein","Send to WhatsApp"],wa_p:["Poori information (members, documents, events) ek message mein, ya document files ke saath bhej sakte hain.","Send the full information (members, documents, events) as one message, or together with the document files."],
+wa_t:["Poori info (text)","Full info (text)"],wa_f:["Info + files","Info + files"],wa_c:["Is mein CNIC wagaira ke number shamil hain. WhatsApp par bhejna chahte hain?","This includes CNIC and other numbers. Send via WhatsApp?"],
+wa_nf:["Is device par files share nahi ho sakti.","File sharing is not supported on this device."],wa_none:["Koi document nahi.","No documents."],q_wa:["WhatsApp","WhatsApp"]});
+let LIC=0;
+const ub=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+const did=()=>{let d=localStorage.getItem('did');if(!d){d=norm(b64(crypto.getRandomValues(new Uint8Array(9)))).slice(0,8);localStorage.setItem('did',d)}return d};
+const didF=()=>did().slice(0,4)+'-'+did().slice(4);
+async function verTok(tok){try{const[p,s]=tok.replace(/\s/g,'').split('.'),k=await crypto.subtle.importKey('jwk',CFG.pub,{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
+ if(!await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},k,ub(s),ub(p)))return 0;
+ const[v,d,pl,is,dy]=new TextDecoder().decode(ub(p)).split('|');return v==='FV1'&&d===did()?+is+ +dy*864e5:0}catch{return 0}}
+async function licInit(){const e=await verTok(localStorage.getItem('lic')||'');LIC=e>Date.now()?e:0}
+function licSt(){const now=Math.max(Date.now(),+localStorage.getItem('seen')||0);localStorage.setItem('seen',now);
+ let ts=+localStorage.getItem('ts');if(!ts){ts=now;localStorage.setItem('ts',ts)}
+ if(LIC>now)return{k:'paid',d:Math.ceil((LIC-now)/864e5)};const d=Math.ceil((ts+CFG.trial*864e5-now)/864e5);return d>0?{k:'trial',d}:{k:'exp',d:0}}
+const canW=()=>licSt().k!=='exp';
+function licBanner(){const s=licSt();$('#lic').innerHTML=`<div class="alert alert-${s.k==='paid'?'success':s.k==='trial'?'info':'danger'} d-flex justify-content-between align-items-center gap-2 flex-wrap"><span><i class="bi bi-patch-check me-1"></i>${t('lc_'+s.k,s.d)}</span><button class="btn btn-sm btn-primary" onclick="payOpen()">${t(s.k==='paid'?'lc_renew':'lc_up')}</button></div>`}
+function payOpen(){const s=licSt();$('#pb').innerHTML=`<p>${t('lc_'+s.k,s.d)}</p><div class="row g-2 mb-3">${[['M',CFG.mo,'lc_mo'],['Y',CFG.yr,'lc_yr']].map(p=>`<div class="col-6"><div class="card text-center h-100"><div class="card-body"><div class="small text-secondary">${t(p[2])}</div><div class="fs-4 fw-bold">Rs ${p[1]}</div><button class="btn btn-sm btn-success mt-2" onclick="payWa('${p[0]}')"><i class="bi bi-whatsapp me-1"></i>${t('lc_pay')}</button></div></div></div>`).join('')}</div>
+<p class="small">${t('lc_how',CFG.acct,CFG.pay)}</p><div class="small text-secondary">Device ID</div><div class="fw-bold fs-5 mb-3" dir="ltr">${didF()}</div>
+<textarea id="ptok" class="form-control mb-2" rows="3" dir="ltr" placeholder="${t('lc_code')}"></textarea><button class="btn btn-primary w-100" onclick="run(payAct)">${t('lc_act')}</button>`;M('#mpay').show()}
+function payWa(p){open(`https://wa.me/${CFG.wa}?text=`+encodeURIComponent(`Family Vault activation\nName: ${localStorage.getItem('un')}\nDevice ID: ${didF()}\nPlan: ${p==='M'?'1 Month':'1 Year'} - Rs ${p==='M'?CFG.mo:CFG.yr}\nPayment screenshot attached.`),'_blank')}
+async function payAct(){const tok=$('#ptok').value.replace(/\s/g,''),e=await verTok(tok);if(!e||e<Date.now())throw new Error(t('lc_bad'));localStorage.setItem('lic',tok);await licInit();M('#mpay').hide();render();toast(t('lc_ok'))}
+function fullText(){const nm=id=>(members.find(m=>m.id===id)||{}).name||'?';
+ let s=`*${t('app')}* - ${localStorage.getItem('un')}\n${new Date().toLocaleDateString('en-GB')}\n\n*Members (${members.length})*\n`;
+ members.forEach(m=>s+=`• ${m.name} (${mrl(m)})${m.dob?' | DOB '+fd(m.dob):''}${m.anniv?' | Wedding '+fd(m.anniv):''}${m.phone?' | '+m.phone:''}\n`);
+ s+=`\n*Documents (${docs.length})*\n`;docs.forEach(d=>s+=`• ${dtl(d)} - ${nm(d.memberId)} [${catN(d.category)}]${d.number?' | No: '+d.number:''}${d.expiry?' | Expiry '+fd(d.expiry):''} | ${d.files.length} page\n`);
+ s+=`\n*Events (${events.length})*\n`;events.forEach(e=>s+=`• ${dtl(e)} - ${fd(e.date)}${e.yearly?' (yearly)':''}${e.note?' | '+e.note:''}\n`);return s}
+const docText=d=>`*${dtl(d)}*\n${(members.find(m=>m.id===d.memberId)||{}).name||''} | ${catN(d.category)}${d.number?'\nNo: '+d.number:''}${d.expiry?'\nExpiry: '+fd(d.expiry):''}`;
+async function waText(){if(!confirm(t('wa_c')))return;const x=fullText();if(x.length<=3000)return void open('https://wa.me/?text='+encodeURIComponent(x),'_blank');
+ if(navigator.share)return navigator.share({text:x});await navigator.clipboard.writeText(x);toast(t('copied'));open('https://wa.me/','_blank')}
+async function waFiles(){if(!confirm(t('wa_c')))return;const fl=[];
+ docs.forEach(d=>d.files.forEach((f,i)=>fl.push(new File([f.blob],(dtl(d)+'-'+(i+1)).replace(/[^\w-]+/g,'_')+(f.type==='application/pdf'?'.pdf':f.type==='image/svg+xml'?'.svg':'.jpg'),{type:f.type}))));
+ if(!fl.length)return toast(t('wa_none'));if(!(navigator.canShare&&navigator.canShare({files:fl})))return toast(t('wa_nf'));await navigator.share({files:fl,text:fullText(),title:t('app')})}
+const gz=async(u,c)=>new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new (c?CompressionStream:DecompressionStream)('gzip'))).arrayBuffer());
+/* ---- start ---- */
+lockUI();applyLang();
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
+</script></body></html>
