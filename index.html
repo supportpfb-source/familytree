@@ -97,6 +97,7 @@ main{max-width:900px;padding-bottom:90px}.stat{border:0;border-inline-start:4px 
    <ul class="dropdown-menu dropdown-menu-end">
     <li><button class="dropdown-item" data-lang="0">Roman Urdu</button></li><li><button class="dropdown-item" data-lang="1">English</button></li><li><button class="dropdown-item" data-lang="2">اردو</button></li>
     <li><hr class="dropdown-divider"></li>
+    <li><button class="dropdown-item" onclick="instOpen()"><i class="bi bi-phone me-2"></i><span data-i="in_btn"></span></button></li>
     <li><button class="dropdown-item" id="rt" data-i="replay"><i class="bi bi-signpost-split me-2"></i></button></li>
     <li><button class="dropdown-item" id="lk" data-i="logout"><i class="bi bi-box-arrow-right me-2"></i></button></li>
    </ul></div>
@@ -104,7 +105,7 @@ main{max-width:900px;padding-bottom:90px}.stat{border:0;border-inline-start:4px 
  <main class="container pt-3">
   <section id="v-dash">
    <h2 class="h4 mb-0" id="hi"></h2><p class="text-secondary" id="dt"></p>
-   <div id="today"></div><div id="nt"></div><div id="lic"></div><div id="demob"></div>
+   <div id="today"></div><div id="nt"></div><div id="inb"></div><div id="lic"></div><div id="demob"></div>
    <div class="card border-0 shadow-sm mb-3 qcard"><div class="card-body d-flex align-items-center gap-3"><div class="flex-grow-1"><div class="small mb-1" style="color:#d4a850"><i class="bi bi-quote"></i> <span data-i="qod"></span></div><p class="serif fs-5 mb-2" id="dq"></p><button class="btn btn-sm btn-outline-light" id="nq" data-i="nq"><i class="bi bi-arrow-repeat me-1"></i></button></div>
     <svg class="d-none d-sm-block" width="190" height="113" style="--f1:#fff;--f2:#b3873a;--f3:#5f7e99" aria-hidden="true"><use href="#fam"/></svg></div></div>
    <div class="row g-2 mb-3" id="stats"></div>
@@ -203,6 +204,8 @@ main{max-width:900px;padding-bottom:90px}.stat{border:0;border-inline-start:4px 
  <div class="modal-header"><h5 class="modal-title" data-i="dm_h"></h5></div><div class="modal-body" data-i="dm_p"></div>
  <div class="modal-footer"><button class="btn btn-outline-secondary" id="dmno" data-i="dm_no"></button><button class="btn btn-danger" id="dmyes" data-i="dm_yes"></button></div>
 </div></div></div>
+
+<div class="modal fade" id="minst" tabindex="-1"><div class="modal-dialog modal-dialog-centered modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" data-i="in_h"></h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body" id="ib"></div></div></div></div>
 
 <div class="modal fade" id="mpay" tabindex="-1"><div class="modal-dialog modal-dialog-centered modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title"><i class="bi bi-patch-check me-2"></i>Family Vault Premium</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body" id="pb"></div></div></div></div>
 
@@ -398,7 +401,7 @@ function notify(it){if(!('Notification' in window)||Notification.permission!=='g
 /* ---- Render ---- */
 const em=x=>`<div class="text-center text-secondary py-4"><svg width="130" height="104" style="--f1:#17344f;--f2:#b3873a;--f3:#9fb1c0" aria-hidden="true"><use href="#tree"/></svg><p class="mt-2 mb-0">${x}</p></div>`;
 function status(d){if(!d)return'';const n=Math.floor((new Date(d)-Date.now())/864e5);return n<0?[t('bd_exp'),'danger']:n<=60?[t('ex_left',n),'warning']:[t('ex_on',fd(d)),'success']}
-function render(){licBanner();const nm=id=>(members.find(m=>m.id===id)||{name:'?'}).name;if($('#app').classList.contains('hide'))return;
+function render(){licBanner();instBanner();const nm=id=>(members.find(m=>m.id===id)||{name:'?'}).name;if($('#app').classList.contains('hide'))return;
  const A=agenda();$('#hi').textContent=t('hello',localStorage.getItem('un')||'');$('#dt').textContent=new Date().toLocaleDateString(['en-GB','en-GB','ur-PK'][L],{weekday:'long',day:'numeric',month:'long',year:'numeric'});
  const B=A.filter(i=>i.banner);$('#today').innerHTML=B.length?`<div class="alert alert-warning d-flex gap-2"><i class="bi bi-bell-fill"></i><div><b>${t('ta')}</b>${B.map(i=>`<div>${esc(i.title)} (${esc(bd(i.n))})</div>`).join('')}</div></div>`:'';
  $('#nt').innerHTML=('Notification' in window&&Notification.permission==='default')?`<div class="alert alert-info d-flex justify-content-between align-items-center gap-2"><span class="small">${t('notif')}</span><button class="btn btn-sm btn-primary" onclick="Notification.requestPermission().then(render)">${t('on')}</button></div>`:'';
@@ -519,6 +522,20 @@ async function waFiles(){if(!confirm(t('wa_c')))return;const fl=[];
  docs.forEach(d=>d.files.forEach((f,i)=>fl.push(new File([f.blob],(dtl(d)+'-'+(i+1)).replace(/[^\w-]+/g,'_')+(f.type==='application/pdf'?'.pdf':f.type==='image/svg+xml'?'.svg':'.jpg'),{type:f.type}))));
  if(!fl.length)return toast(t('wa_none'));if(!(navigator.canShare&&navigator.canShare({files:fl})))return toast(t('wa_nf'));await navigator.share({files:fl,text:fullText(),title:t('app')})}
 const gz=async(u,c)=>new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new (c?CompressionStream:DecompressionStream)('gzip'))).arrayBuffer());
+/* ---- Install guide (Android / iPhone) ---- */
+Object.assign(K,{
+in_h:["App phone mein install karein","Install the app on your phone"],in_btn:["App install karein","Install app"],
+in_and:["Android ke liye","For Android"],in_ios:["iPhone (Apple) ke liye","For iPhone (Apple)"],
+in_a:[["Chrome mein is app ka link kholein.","Upar right mein teen dots (⋮) dabayein.","'Install app' ya 'Add to Home screen' chunein.","'Install' dabayein. App home screen par aa jaye gi."],["Open this app's link in Chrome.","Tap the three dots (⋮) at the top right.","Choose 'Install app' or 'Add to Home screen'.","Tap 'Install'. The app appears on your home screen."]],
+in_i:[["Link Safari mein kholein (Chrome ya WhatsApp ke browser se nahi hota).","Neeche Share button (⬆) dabayein.","Neeche scroll karke 'Add to Home Screen' chunein.","Upar 'Add' dabayein. App home screen par aa jaye gi."],["Open the link in Safari (it does not work from Chrome or WhatsApp's browser).","Tap the Share button (⬆) at the bottom.","Scroll down and choose 'Add to Home Screen'.","Tap 'Add' at the top. The app appears on your home screen."]],
+in_n:["Install ke baad app internet ke baghair bhi chalti hai.","After installing, the app also works without internet."],in_one:["Ek click mein install","Install in one tap"]});
+let dip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;if(!$('#app').classList.contains('hide'))render()});
+const isApp=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+const isIos=()=>/iphone|ipad|ipod/i.test(navigator.userAgent);
+function instOpen(){const a=!isIos(),blk=(k,h,s)=>`<div class="card mb-2 ${s?'border-success border-2':''}"><div class="card-body"><h3 class="h6"><i class="bi bi-${k==='a'?'android2':'apple'} me-1"></i>${t(h)}</h3><ol class="small mb-0 ps-3">${K['in_'+(k==='a'?'a':'i')][L===1?1:0].map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div></div>`;
+ $('#ib').innerHTML=(dip?`<button class="btn btn-success w-100 mb-3" onclick="instGo()"><i class="bi bi-download me-1"></i>${t('in_one')}</button>`:'')+(a?blk('a','in_and',1)+blk('i','in_ios'):blk('i','in_ios',1)+blk('a','in_and'))+`<p class="small text-secondary mb-0">${t('in_n')}</p>`;M('#minst').show()}
+async function instGo(){dip.prompt();await dip.userChoice;dip=null;M('#minst').hide();render()}
+function instBanner(){$('#inb').innerHTML=isApp()?'':`<div class="alert alert-light border d-flex justify-content-between align-items-center gap-2 flex-wrap"><span class="small"><i class="bi bi-phone me-1"></i>${t('in_h')}</span><button class="btn btn-sm btn-outline-primary" onclick="instOpen()">${t('in_btn')}</button></div>`}
 /* ---- start ---- */
 lockUI();applyLang();
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
